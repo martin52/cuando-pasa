@@ -1,6 +1,6 @@
 {
- "name": "Horarios del Tren Sarmiento",
- "short_name": "Sarmiento",
+ "name": "Cuándo pasa",
+ "short_name": "Cuándo pasa",
  "lang": "es-AR",
  "start_url": "./",
  "scope": "./",
