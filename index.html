@@ -806,7 +806,7 @@ function ver(){const r=R(),e=r.estaciones;S.r=r.id;
   +(post&&S.fil!='llega'?`<p class="otros">El siguiente sale a las ${hh(post.s)}${hoy?`, en ${dur(post.s-n.m)}`:`, ${dur(post.s-p.s)} después`}.</p>`:'')
   +(S.sel?'<button type="button" id="soltar">Volver al próximo tren</button>':'');
  if(S.sel&&p)$('soltar').onclick=()=>{S.sel='';ver()};
- if(sub){const b=document.createElement('button');b.type='button';b.id='subi';b.textContent=`Me subí al tren de las ${hh(sub.s)}`;b.onclick=()=>subir(sub,n);$('prox').append(b)}
+ if(app&&sub){const b=document.createElement('button');b.type='button';b.id='subi';b.textContent=`Me subí al tren de las ${hh(sub.s)}`;b.onclick=()=>subir(sub,n);$('prox').append(b)}
  const i=e.indexOf(S.a),j=e.indexOf(S.z),lo=Math.min(i,j),hi=Math.max(i,j);
  // El recorrido va en el sentido del viaje, con la hora del tren elegido en cada estación.
  const ida=i<j,ord=e.map((_,k)=>k),sin=r.sinServicio.map(x=>`<li class="no">${x} (sin servicio)</li>`);if(!ida){ord.reverse();sin.reverse()}
@@ -834,9 +834,9 @@ function salida(viv,p,n,hoy){const m=TARDO[S.a]||0,g=JSON.parse(app.salida()||'n
  const ya=g&&t&&g.sale==paraSalir.sale&&g.min==m&&g.a==S.a&&g.fin==paraSalir.fin;
  $('se').textContent=g?`Te aviso a las ${g.salir} para el tren de las ${g.hora} de ${g.a} a ${g.fin}.`:m&&!hoy?'Para que te avise, elegí el día de hoy.':m&&!t?(S.sel||p?'Con ese tiempo ya no llegás a este tren.':'No quedan trenes para avisarte.'):'';$('se').hidden=!$('se').textContent;
  $('sb').hidden=!t||ya;if(t)$('sb').textContent=`${g?'Cambiar el aviso: sonar':'Avisarme'} a las ${paraSalir.salir} para el tren de las ${paraSalir.hora}`;$('sq').hidden=!g}
-// Viaje en curso: {a, z, n, paradas:[{e, t}]}, con las horas programadas en milisegundos. Se cierra solo 10 minutos después de la llegada.
-function enViaje(){let v=null;try{v=JSON.parse((app?app.viaje():localStorage['sarmiento-viaje'])||'null')}catch(e){}const f=v?.paradas.find(x=>x.e==v.z);return f&&Date.now()<f.t+6e5?{...v,llega:f.t}:null}
-function ponerViaje(v){const t=v?JSON.stringify(v):'';if(app)app.viaje(t);else try{localStorage['sarmiento-viaje']=t}catch(e){}ver()}
+// Solo en la app del teléfono: la web es de consulta. Viaje en curso: {a, z, n, paradas:[{e, t}]}, con las horas programadas en milisegundos. Se cierra solo 10 minutos después de la llegada.
+function enViaje(){if(!app)return null;let v=null;try{v=JSON.parse(app.viaje()||'null')}catch(e){}const f=v?.paradas.find(x=>x.e==v.z);return f&&Date.now()<f.t+6e5?{...v,llega:f.t}:null}
+function ponerViaje(v){app.viaje(v?JSON.stringify(v):'');ver()}
 function subir(t,n){const E=R().estaciones,i=E.indexOf(S.a),ida=i<E.indexOf(S.z),cero=Math.floor(Date.now()/6e4)*6e4-n.m*6e4,ord=E.map((_,k)=>k).slice(ida?i:0,ida?undefined:i+1);if(!ida)ord.reverse();
  ponerViaje({r:S.r,a:S.a,z:S.z,n:t.n,paradas:ord.filter(k=>t.t[k]!=null).map(k=>({e:E[k],t:cero+t.t[k]*6e4}))});scrollTo(0,0)}
 const reloj=t=>{const m=Math.floor(t/6e4)-180;return hh((m%1440+1440)%1440)}; // hora argentina, UTC-3
