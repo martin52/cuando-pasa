@@ -30,22 +30,31 @@ input[type=time]{font:inherit;font-size:16px;min-height:48px;width:100%;padding:
 #fav [aria-pressed=true],#ef #eg{background:#fff;color:#0a2233;border-color:#fff;font-weight:600}
 #fav #guardar{border-color:transparent;text-decoration:underline;text-underline-offset:3px;padding:0 6px}
 #ef{display:flex;flex-wrap:wrap;margin-bottom:10px}#ef label{flex:1 1 100%;margin-bottom:8px;max-width:420px}#ef p{flex:1 1 100%;margin:0 0 10px}#ef .chk{min-height:40px;margin:0}#ef input:not([type=checkbox]){font:inherit;font-size:16px;min-height:48px;width:100%;padding:0 10px;border-radius:4px;border:2px solid transparent;background:#fff;color:#0a2233}
-main{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:40px;padding-top:28px;padding-bottom:48px}
-.cuenta{background:var(--zone);padding:20px;border-radius:4px;margin-bottom:24px}
+#tope{margin-bottom:0}main{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:40px;padding-top:28px;padding-bottom:48px}
+.cuenta{background:var(--zone);padding:16px 20px;border-radius:4px;margin-bottom:24px}
 .cuenta .hora{font-size:clamp(40px,9vw,68px);line-height:1;font-weight:800;font-variant-numeric:tabular-nums;margin:6px 0}
 .cuenta p{margin:0}
-.aviso{border-left:0;background:var(--yel);color:#0a2233;padding:12px 16px;border-radius:4px;margin:0 0 20px}
-.aviso:empty{display:none}
+#av{border:2px solid var(--line);border-left:6px solid var(--yel);border-radius:4px;margin:0 0 16px}
+#av summary{padding:0;list-style:none}#av summary>span{display:grid;grid-template-columns:22px minmax(0,1fr) auto 18px;grid-gap:10px;align-items:center;min-height:48px;padding:8px 12px 8px 10px;font-size:16px;line-height:1.3}#av summary::-webkit-details-marker{display:none}
+#at{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}#an{font-weight:400;color:var(--soft)}#av[open] #an{visibility:hidden}#av[open] summary svg:last-child{transform:rotate(180deg)}
+#al{padding:0 16px 12px 42px}#al .it+.it{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}#al p,#nl p{margin:0 0 6px}#al .it p:last-child{margin:0}#al h3{font-size:16px;line-height:1.35;margin:0 0 4px}#al button{background:none;border:2px solid var(--line);color:var(--link);padding:0 14px;margin-top:12px}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-th{text-align:left;font-weight:600;color:var(--soft)}td,th{padding:9px 8px;border-bottom:1px solid var(--line)}
+th{text-align:left;font-weight:600;color:var(--soft)}td,th{padding:11px 8px;border-bottom:1px solid var(--line)}
 td:first-child,td:nth-child(2){font-size:19px;font-weight:600}
 #previos,#mas,#bc{background:none;border:2px solid var(--line);color:var(--link);padding:0 16px;margin-bottom:8px}#mas{width:100%;margin-top:12px}#bc:disabled{opacity:.6}
 #pasos h3{background:var(--zone);color:var(--ink);font-size:18px;line-height:1.3;margin:0 0 8px;padding:9px 14px 7px 12px;border-left:6px solid var(--link)}#pasos .d{color:var(--soft);margin:0 0 8px}#pasos button{background:none;border:2px solid var(--line);color:var(--link);padding:0 14px;margin:8px 0 18px}#pasos .cambio{border:2px dashed var(--line);border-radius:4px;padding:10px 14px;margin:0 0 18px}#pasos .cambio p{margin:0}#pasos .plano{margin-bottom:0}
-#margen{margin-bottom:24px}#margen select{border-color:var(--line);background:var(--bg);color:var(--ink);color-scheme:inherit}main.combi{grid-template-columns:minmax(0,720px)}main.combi #recorrido{order:2}
+#margen{margin-top:16px}#margen select{border-color:var(--line);background:var(--bg);color:var(--ink);color-scheme:inherit}main.combi{grid-template-columns:minmax(0,720px)}main.combi #recorrido{order:2}
 #conf{border-top:1px solid var(--line);padding:16px 0 20px}summary{font-size:20px;font-weight:600;cursor:pointer;min-height:44px;padding-top:8px}.chk{display:flex;align-items:center;font-weight:400;min-height:48px}.chk input{width:24px;height:24px;margin:0 12px 0 0;flex:none}#ec{margin:10px 0 0;color:var(--soft)}#sr{margin:-6px 0 10px;color:var(--soft)}
 .plano b{float:right;font-variant-numeric:tabular-nums;font-weight:600}.plano .ps b{font-weight:400;color:var(--soft)}
 tr.pas td{color:var(--soft);font-weight:400}
-tr.sig td{background:var(--yel);color:#0a2233}
+tr.sig>td{background:var(--yel);color:#0a2233;border-color:var(--yel)}td .marca{display:inline-block;vertical-align:-3px;margin-left:7px}
+tr.acc{cursor:auto}tr.acc>td{background:var(--zone);padding:14px;font-size:16px;font-weight:400}tr.vacia{display:none}
+.ac{display:grid;grid-template-columns:26px minmax(0,1fr);grid-gap:0 12px;align-items:center;background:var(--bg);border:2px solid var(--line);border-radius:4px;margin-bottom:8px;padding:0 12px;line-height:1.3}.ac.on{border-color:var(--link)}.ac>svg{color:var(--link)}
+.ac .p{display:block;width:100%;min-height:52px;padding:7px 0;background:none;border:0;color:var(--link);text-align:left;line-height:1.3;font-weight:600}.ac div.p{color:var(--ink);display:grid;align-content:center}.ac small{display:block;font-size:14px;font-weight:400;color:var(--soft)}
+.ac .m{grid-column:2;margin:0 0 4px -6px}.ac .m button{background:none;border:0;color:var(--link);text-decoration:underline;text-underline-offset:3px;padding:0 6px;margin-right:10px;min-height:44px}.ac label{grid-column:2;font-size:14px;margin:0 0 12px}.ac select{border-color:var(--line);background:var(--bg);color:var(--ink);color-scheme:inherit}
+#deta h2{display:none}#deta #sr{margin-top:6px}#deta #recorrido{padding-top:6px}#deta #sr b,.acc #pasos h3{background:var(--bg)}.acc #pasos{padding-bottom:4px}
+#pend{display:grid;grid-template-columns:24px minmax(0,1fr) auto;grid-gap:10px;align-items:center;border:2px solid var(--line);border-radius:4px;padding:4px 6px 4px 14px;margin-bottom:20px;line-height:1.3}#pend svg{color:var(--link)}#pend button{background:none;color:var(--link);text-decoration:underline;text-underline-offset:3px;padding:0 10px}
+#toca{margin:-8px 0 2px;color:var(--soft)}
 .plano{list-style:none;margin:0;padding:0}
 .plano li{position:relative;padding:5px 0 5px 34px;color:var(--soft)}
 .plano li::before{content:"";position:absolute;left:9px;top:0;bottom:0;width:6px;background:var(--line)}
@@ -62,14 +71,12 @@ dialog[open]{display:flex;flex-direction:column}.tope{display:grid;grid-template
 #bl{flex:1;overflow-y:auto;padding:0 16px 24px}#bl h3{position:sticky;top:0;z-index:1;margin:18px -16px 0;padding:10px 16px 8px 14px}#bl h3:first-child{margin-top:0}#bl h3,#sr b{background:var(--zone);color:var(--ink);font-size:18px;line-height:1.3;font-weight:700;border-left:6px solid var(--link)}#sr b{display:block;margin:0 0 8px;padding:9px 14px 7px 12px}#bl button{display:block;width:100%;text-align:left;background:none;color:var(--ink);border:0;border-bottom:1px solid var(--line);border-radius:0;padding:8px 4px}#bl button[aria-current]{font-weight:800}#bl button small{color:var(--soft);font-size:14px;font-weight:400;margin-left:8px}#bl p{color:var(--soft);margin:14px 0 0}
 td small{display:block;font-size:13px;font-weight:400;line-height:1.2}
 footer{border-top:1px solid var(--line);padding-top:24px;padding-bottom:40px;color:var(--soft)}footer p{max-width:70ch;margin:0 0 10px}
-a{color:var(--link)}.aviso a{color:inherit}
-.cuenta .ult{margin-top:4px;color:var(--soft)}.cuenta .ult.ya{margin-top:10px;padding:2px 0 2px 12px;border-left:5px solid var(--yel);color:inherit;font-weight:700}
+a{color:var(--link)}
+.cuenta .ult{margin-top:4px;color:var(--soft)}.cuenta .ult.ya{margin-top:10px;padding:2px 0 2px 12px;border-left:5px solid var(--link);color:inherit;font-weight:700}
 .cuenta .otros{margin-top:12px;color:var(--soft)}
 .cuenta button{background:none;border:2px solid var(--line);color:var(--link);padding:0 14px;margin-top:12px}
-#aviso-fijo{margin-top:32px}#aviso-fijo h2{margin-bottom:10px}#aviso-fijo p{margin:0 0 10px}#salida{border-top:1px solid var(--line);padding-top:14px;margin-top:6px}#salida label{margin-bottom:10px}#salida select{border-color:var(--line);background:var(--bg);color:var(--ink);color-scheme:inherit}#aviso-fijo button{width:100%;margin-bottom:10px;background:none;border-color:var(--line);color:var(--link)}#aviso-fijo #ba{background:var(--yel);border-color:var(--yel);color:#0a2233;font-weight:600}
-#urge .aviso{margin-bottom:12px}#urge:not(:empty){margin-bottom:20px}#urge summary{font-size:inherit;padding:0;min-height:0}#urge p,#nl p{margin:0 0 6px}#urge p:last-child{margin-bottom:0}
 #novs h3{font-size:16px;line-height:1.35;margin:0 0 4px}#nl .n{border-left:6px solid var(--line);padding:0 0 0 12px;margin:0 16px 16px}#nl .n p:last-child{margin:0}#nl .g{padding:0 16px;margin:0 0 10px;color:var(--soft)}#novs button{background:none;border:2px solid var(--line);color:var(--link);padding:0 14px;margin:0 16px 16px}
-#tarifa,#novs{border:2px solid var(--line);border-radius:4px;margin-bottom:24px}#tarifa summary,#novs summary{font-size:16px;font-weight:400;padding:10px 16px}#tarifa b{font-size:22px;white-space:nowrap;margin:0 2px}#tarifa p,#ne{margin:0;padding:0 16px 10px}#tarifa .d,#ne{color:var(--soft)}
+#tarifa,#novs{border:2px solid var(--line);border-radius:4px;margin-top:16px}#tarifa summary,#novs summary{font-size:16px;font-weight:400;padding:10px 16px}#tarifa b{font-size:22px;white-space:nowrap;margin:0 2px}#tarifa p,#ne{margin:0;padding:0 16px 10px}#tarifa .d,#ne{color:var(--soft)}
 #recorrido button{background:none;border:2px solid var(--line);color:var(--link);padding:0 14px;width:100%;margin:4px 0 8px}
 #viaje label{margin-top:14px}#viaje #vs{margin-top:8px;color:var(--soft)}#viaje select{border-color:var(--line);background:var(--bg);color:var(--ink);color-scheme:inherit}.cuenta #subi{display:block;background:var(--yel);border-color:var(--yel);color:#0a2233;font-weight:600}
 .lin{display:inline-block;width:.8em;height:.8em;border-radius:50%;margin-right:.45em;vertical-align:-.04em;box-shadow:0 0 0 1.5px #fff}.nl{white-space:nowrap}
@@ -83,7 +90,7 @@ form{grid-template-columns:repeat(6,minmax(0,1fr))}
 form{grid-template-areas:"r r r y y y" "p p p p p p" "d d d d d d" "h h h h h h"}
 form.con{grid-template-areas:"r r r y y y" "p p p p p p" "d d d d d d" "h h h t t t"}
 #cambiar{display:none}label,.campo{gap:1px;font-size:15px}select{padding:0 6px}
-main{grid-template-columns:minmax(0,1fr);gap:28px;padding-top:18px;padding-bottom:32px}#recorrido{order:2}td,th{padding-left:5px;padding-right:5px}}
+main{grid-template-columns:minmax(0,1fr);gap:28px;padding-top:14px;padding-bottom:32px}#recorrido{order:2}td,th{padding-left:5px;padding-right:5px}}
 </style><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icono-192.png"><meta name="theme-color" content="#005a9c"><meta name="apple-mobile-web-app-title" content="Cuándo pasa"><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js")</script></head><body>
 <header><div class="w"><h1><span class="oculto">Cuándo pasa</span><svg aria-hidden="true" viewBox="0 0 240 64" height="64"><path d="M15 0v62M225 0v62" stroke="#fff" stroke-width="5"/><rect x="1" y="6" width="238" height="46" rx="4" fill="#fff" stroke="#0a2233" stroke-width="2"/><rect x="5" y="10" width="230" height="38" rx="2" fill="none" stroke="#005a9c" stroke-width="1.6"/><path d="M21.3 33.3V24.6Q21.3 22.6 22.2 21Q23.1 19.4 24.7 18.6Q26.3 17.7 28.5 17.7Q30.6 17.7 32.3 18.6Q33.9 19.4 34.8 20.9Q35.7 22.4 35.7 24.4V24.6Q35.7 24.8 35.6 24.9Q35.5 25 35.3 25L31.6 25.2Q31.3 25.2 31.3 24.8V24.4Q31.3 23.1 30.5 22.3Q29.7 21.6 28.5 21.6Q27.2 21.6 26.5 22.3Q25.7 23.1 25.7 24.4V33.6Q25.7 34.9 26.5 35.7Q27.2 36.4 28.5 36.4Q29.7 36.4 30.5 35.7Q31.3 34.9 31.3 33.6V33.2Q31.3 32.9 31.6 32.9L35.3 33Q35.5 33 35.6 33.1Q35.7 33.2 35.7 33.4V33.5Q35.7 35.5 34.8 37Q33.9 38.6 32.3 39.4Q30.6 40.3 28.5 40.3Q26.3 40.3 24.7 39.4Q23.1 38.6 22.2 37Q21.3 35.4 21.3 33.3ZM40 33.2V18.4Q40 18.2 40.1 18.1Q40.2 18 40.3 18H44Q44.2 18 44.3 18.1Q44.4 18.2 44.4 18.4V33.5Q44.4 34.8 45.1 35.6Q45.9 36.4 47.2 36.4Q48.4 36.4 49.2 35.6Q49.9 34.8 49.9 33.5V18.4Q49.9 18.2 50 18.1Q50.1 18 50.3 18H54Q54.1 18 54.2 18.1Q54.3 18.2 54.3 18.4V33.2Q54.3 35.3 53.5 36.9Q52.6 38.5 50.9 39.4Q49.3 40.3 47.2 40.3Q45 40.3 43.4 39.4Q41.7 38.5 40.9 36.9Q40 35.3 40 33.2ZM70.3 39.7 69.6 36.6Q69.6 36.5 69.4 36.5H63.6Q63.4 36.5 63.4 36.6L62.7 39.7Q62.6 40 62.3 40H58.5Q58.1 40 58.1 39.6L63.8 18.3Q63.9 18 64.2 18H68.8Q69.1 18 69.2 18.3L74.9 39.6L74.9 39.7Q74.9 40 74.6 40H70.8Q70.4 40 70.3 39.7ZM64.4 33.1H68.6Q68.6 33.1 68.7 33Q68.7 33 68.7 32.9L66.5 23.8Q66.5 23.6 66.4 23.6Q66.4 23.6 66.4 23.8L64.2 32.9Q64.2 33 64.3 33Q64.3 33.1 64.4 33.1ZM64.5 15.6 66.3 12.4Q66.4 12.2 66.8 12.2H69.8Q70 12.2 70.1 12.3Q70.2 12.4 70 12.6L67.7 15.8Q67.5 16.1 67.3 16.1H64.7Q64.5 16.1 64.5 15.9Q64.4 15.8 64.5 15.6ZM90 18H93.7Q93.8 18 94 18.1Q94.1 18.2 94.1 18.4V39.6Q94.1 39.8 94 39.9Q93.8 40 93.7 40H89.9Q89.5 40 89.4 39.7L83.4 26.9Q83.4 26.8 83.3 26.8Q83.2 26.8 83.2 27L83.3 39.6Q83.3 39.8 83.1 39.9Q83 40 82.9 40H79.2Q79.1 40 79 39.9Q78.9 39.8 78.9 39.6V18.4Q78.9 18.2 79 18.1Q79.1 18 79.2 18H83Q83.4 18 83.5 18.3L89.5 31.1Q89.5 31.2 89.6 31.2Q89.7 31.2 89.7 31V18.4Q89.7 18.2 89.8 18.1Q89.9 18 90 18ZM99 39.6V18.4Q99 18.2 99.1 18.1Q99.2 18 99.4 18H106.1Q108.2 18 109.9 18.8Q111.5 19.6 112.4 21Q113.2 22.5 113.2 24.4V33.6Q113.2 35.5 112.4 37Q111.5 38.4 109.9 39.2Q108.2 40 106.1 40H99.4Q99.2 40 99.1 39.9Q99 39.8 99 39.6ZM103.6 36.2 106.2 36.2Q107.3 36.2 108.1 35.3Q108.8 34.5 108.8 33.1V24.9Q108.8 23.5 108.1 22.6Q107.4 21.8 106.2 21.8H103.6Q103.4 21.8 103.4 22V36Q103.4 36.2 103.6 36.2ZM117.4 33.2V24.8Q117.4 22.7 118.3 21.1Q119.2 19.5 120.9 18.6Q122.5 17.7 124.7 17.7Q126.9 17.7 128.5 18.6Q130.2 19.5 131.1 21.1Q132 22.7 132 24.8V33.2Q132 35.3 131.1 36.9Q130.2 38.5 128.5 39.4Q126.9 40.3 124.7 40.3Q122.5 40.3 120.9 39.4Q119.2 38.5 118.3 36.9Q117.4 35.3 117.4 33.2ZM127.6 33.4V24.7Q127.6 23.3 126.8 22.4Q126 21.6 124.7 21.6Q123.4 21.6 122.6 22.4Q121.8 23.3 121.8 24.7V33.4Q121.8 34.8 122.6 35.6Q123.4 36.5 124.7 36.5Q126 36.5 126.8 35.6Q127.6 34.8 127.6 33.4ZM161.9 24.7Q161.9 26.7 161.1 28.2Q160.3 29.7 158.8 30.5Q157.4 31.3 155.5 31.3H152.1Q151.9 31.3 151.9 31.5V39.6Q151.9 39.8 151.8 39.9Q151.7 40 151.6 40H147.9Q147.7 40 147.6 39.9Q147.5 39.8 147.5 39.6V18.3Q147.5 18.2 147.6 18.1Q147.7 18 147.9 18H155.5Q157.4 18 158.8 18.8Q160.3 19.7 161.1 21.2Q161.9 22.7 161.9 24.7ZM157.5 24.8Q157.5 23.4 156.7 22.6Q156 21.8 154.8 21.8H152.1Q151.9 21.8 151.9 22V27.6Q151.9 27.8 152.1 27.8H154.8Q156 27.8 156.7 27Q157.5 26.2 157.5 24.8ZM177.1 39.7 176.4 36.6Q176.3 36.5 176.2 36.5H170.3Q170.2 36.5 170.2 36.6L169.5 39.7Q169.4 40 169 40H165.2Q164.8 40 164.9 39.6L170.6 18.3Q170.7 18 171 18H175.6Q175.9 18 176 18.3L181.7 39.6L181.7 39.7Q181.7 40 181.4 40H177.5Q177.2 40 177.1 39.7ZM171.2 33.1H175.3Q175.4 33.1 175.5 33Q175.5 33 175.5 32.9L173.3 23.8Q173.3 23.6 173.2 23.6Q173.2 23.6 173.1 23.8L171 32.9Q171 33 171.1 33Q171.1 33.1 171.2 33.1ZM185 34.1V33.3Q185 33.1 185.1 33Q185.2 32.9 185.4 32.9H189Q189.2 32.9 189.3 33Q189.4 33.1 189.4 33.3V33.9Q189.4 35 190.2 35.7Q191 36.4 192.4 36.4Q193.6 36.4 194.3 35.8Q194.9 35.2 194.9 34.2Q194.9 33.5 194.5 33Q194.1 32.5 193.4 32Q192.6 31.5 191.1 30.8Q189.2 29.8 188 29Q186.8 28.2 185.9 26.9Q185.1 25.6 185.1 23.8Q185.1 22 186 20.6Q186.8 19.2 188.4 18.5Q190 17.7 192 17.7Q194.1 17.7 195.7 18.5Q197.4 19.4 198.3 20.8Q199.2 22.2 199.2 24.1V24.8Q199.2 24.9 199.1 25Q199 25.1 198.8 25.1H195.2Q195 25.1 194.9 25Q194.8 24.9 194.8 24.8V24.2Q194.8 23.1 194 22.3Q193.2 21.6 191.9 21.6Q190.8 21.6 190.1 22.1Q189.5 22.7 189.5 23.8Q189.5 24.5 189.8 25Q190.2 25.5 191 26Q191.8 26.5 193.4 27.3L194.1 27.7Q195.9 28.7 196.9 29.4Q197.9 30.2 198.6 31.3Q199.3 32.4 199.3 34Q199.3 36.9 197.4 38.6Q195.4 40.3 192.2 40.3Q190.1 40.3 188.4 39.5Q186.8 38.7 185.9 37.3Q185 35.9 185 34.1ZM214.8 39.7 214 36.6Q214 36.5 213.9 36.5H208Q207.9 36.5 207.9 36.6L207.1 39.7Q207 40 206.7 40H202.9Q202.5 40 202.6 39.6L208.3 18.3Q208.4 18 208.7 18H213.3Q213.6 18 213.7 18.3L219.4 39.6L219.4 39.7Q219.4 40 219 40H215.2Q214.9 40 214.8 39.7ZM208.9 33.1H213Q213.1 33.1 213.1 33Q213.2 33 213.2 32.9L211 23.8Q211 23.6 210.9 23.6Q210.8 23.6 210.8 23.8L208.7 32.9Q208.7 33 208.7 33Q208.8 33.1 208.9 33.1Z" fill="#0a2233"/><path d="M4 62h232" stroke="#ffd200" stroke-width="3.5"/></svg></h1>
 <div id="barra"><button type="button" id="abrir" aria-controls="panel"><span><b id="bv"></b><span id="bd"></span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button><button type="button" id="girar" aria-label="Invertir el sentido" title="Invertir el sentido"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M8 20V4M4 8l4-4 4 4M16 4v16M12 16l4 4 4-4"/></svg></button></div>
@@ -97,9 +104,8 @@ main{grid-template-columns:minmax(0,1fr);gap:28px;padding-top:18px;padding-botto
 <div id="fav" role="group" aria-label="Favoritos"></div>
 <form id="ef" hidden><label>Nombre del favorito<input id="en" maxlength="24" autocomplete="off" required></label><label class="chk" id="eh"><input type="checkbox" id="ec2"> <span id="et"></span></label><p id="es"></p><button id="eg">Guardar</button><button type="button" id="eq">Quitar</button><button type="button" id="ex">Cancelar</button></form></div></header>
 <main class="w" id="cuerpo"><section id="recorrido"><h2 id="tr">Recorrido</h2><p id="sr"></p><button type="button" id="ra"></button><ol class="plano" id="plano"></ol><button type="button" id="rz"></button></section>
-<section><p class="aviso" id="aviso"></p><div id="urge"></div><div id="viaje" class="cuenta" hidden><div id="vt" aria-live="polite"></div><label>¿Dónde bajás?<select id="vz"></select></label><label>¿Te aviso antes de llegar?<select id="vb"></select></label><p id="vs"></p><button type="button" id="vf">Terminar el viaje</button></div><div id="prox" class="cuenta" aria-live="polite"></div><div id="pasos" hidden></div><label id="margen" hidden>Tiempo mínimo para cada cambio de tren<select id="mm"></select></label><details id="tarifa"></details><details id="novs"><summary></summary><div id="nl"></div><p id="ne" class="d" role="status"></p><button type="button" id="nb" hidden>Consultar ahora</button></details>
-<h2 id="titulo"></h2><button type="button" id="previos"></button><table><thead><tr><th>Sale</th><th>Llega</th><th>Viaje</th><th>Falta</th></tr></thead><tbody id="lista"></tbody></table><button type="button" id="mas"></button><div id="aviso-fijo" hidden><h2>Avisos</h2><button type="button" id="ba">Mostrar en la pantalla bloqueada</button><p id="ta" hidden></p><button type="button" id="bq" hidden>Quitar la notificación</button>
-<div id="salida"><label><span id="st"></span><select id="sm"></select></label><p id="se" role="status"></p><button type="button" id="sb"></button><button type="button" id="sq">Cancelar el aviso para salir</button></div></div></section></main>
+<section id="tope"><details id="av" hidden><summary><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3L22 20H2zM12 10v5M12 17.5v.5"/></svg><b id="at"></b><span id="an"></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></span></summary><div id="al"></div></details><div id="viaje" class="cuenta" hidden><div id="vt" aria-live="polite"></div><label>¿Dónde bajás?<select id="vz"></select></label><label>¿Te aviso antes de llegar?<select id="vb"></select></label><p id="vs"></p><button type="button" id="vf">Terminar el viaje</button></div><div id="prox" class="cuenta" aria-live="polite"></div><div id="pend" hidden></div>
+<h2 id="titulo"></h2><p id="toca"></p><button type="button" id="previos"></button><table><thead><tr><th>Sale</th><th>Llega</th><th>Viaje</th><th>Falta</th></tr></thead><tbody id="lista"></tbody></table><button type="button" id="mas"></button><label id="margen" hidden>Tiempo mínimo para cada cambio de tren<select id="mm"></select></label><details id="tarifa"></details><details id="novs"><summary></summary><div id="nl"></div><p id="ne" class="d" role="status"></p><button type="button" id="nb" hidden>Consultar ahora</button></details><div id="guarda" hidden><div id="pasos" hidden></div><div id="opc"></div><div id="deta"></div></div></section></main>
 <div class="w"><details id="conf" hidden><summary>Configuración</summary><label class="chk"><input type="checkbox" id="auto"> Buscar horarios y tarifas nuevos una vez por día</label><button type="button" id="bc">Buscar cambios ahora</button><p id="ec" role="status"></p></details></div>
 <dialog id="buscador" aria-labelledby="bt"><div class="tope"><h2 id="bt"></h2><button type="button" id="bx">Cerrar</button><input type="search" id="bi" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" placeholder="Escribí el nombre" aria-labelledby="bt" aria-describedby="bh"><p id="bh">Podés escribir una estación de cualquier línea. Si hay que cambiar de tren, la app arma la combinación.</p></div><div id="bl"></div></dialog>
 <footer><div class="w"><p id="fuente"></p><p id="nota"></p><p>Los horarios son los programados. La app no muestra demoras ni cancelaciones del momento. Antes de viajar, revisá las <a id="nov" href="https://www.argentina.gob.ar/modificaciones-en-el-servicio-y-novedades">novedades del servicio</a>. Es una app independiente, no es un sitio oficial de <span id="oper">Trenes Argentinos</span>.</p></div></footer>
@@ -6872,29 +6878,21 @@ const mismoRamal=x=>{if(x.c)return x;const l=D.ramales.find(r=>r.id==x.r)?.linea
 FAV=FAV.map(aViaje).map(mismoRamal).filter((x,i,l)=>l.findIndex(y=>claveFav(y)==claveFav(x))==i);
 const op=(v,t,x)=>`<option value="${v}"${v==x?' selected':''}>${t}</option>`;
 // fil: '' todos, 'sale' desde la hora, 'llega' antes de la hora. sel: tren tocado en la lista.
-if(app){$('aviso-fijo').hidden=false;
- // La notificación muestra la selección con la que se activó, aunque después se mire otro viaje.
- window.verAviso=()=>{const s=app.aviso(),g=s&&JSON.parse(s),yo=paraAviso(),t=yo&&yo.sale?yo:null,el=g&&g.sale>Date.now()?g.sale:null,mismo=g&&yo&&clave(g)==clave(yo),dia=el&&new Date(el-108e5).toISOString().slice(0,10);$('ta').hidden=$('bq').hidden=!g;
-  if(g)$('ta').textContent=`Notificación activa: ${g.a} a ${g.z}${el?`, tren de las ${reloj(el)}${dia==ahora().f?'':` del ${dia.slice(8)}/${dia.slice(5,7)}`}`:''}.`;
-  $('ba').hidden=!yo||!!g&&mismo&&(t?t.sale==el:!el);
-  const que=t?`${S.c?'el primer tren, el de las ':'el tren de las '}${reloj(t.sale)}`:'el próximo tren';
-  $('ba').textContent=!g?(t?`Mostrar ${que} en la pantalla bloqueada`:'Mostrar en la pantalla bloqueada'):mismo?`Mostrar ${que} en la notificación`:t?`Cambiar la notificación al tren de las ${reloj(t.sale)}`:'Cambiar la notificación a este viaje'};
- $('conf').hidden=false;$('auto').checked=app.automatica();$('auto').onchange=e=>app.automatica(e.target.checked);
+if(app){$('conf').hidden=false;$('auto').checked=app.automatica();$('auto').onchange=e=>app.automatica(e.target.checked);
  const cuando=()=>{const s=app.consulta();$('ec').textContent=s?'Última consulta: '+s:'Todavía no se consultó la página oficial.'};cuando();
  $('bc').onclick=()=>{$('bc').disabled=true;$('ec').textContent='Consultando la página oficial. Puede tardar un minuto.';app.buscar()};
  window.finBusqueda=hay=>{if(hay){try{sessionStorage.conf=1}catch(e){}location.reload()}else{$('bc').disabled=false;cuando();ver()}};
- try{if(sessionStorage.conf){$('conf').open=true;delete sessionStorage.conf;setTimeout(()=>$('conf').scrollIntoView(),300)}}catch(e){}
- $('ba').onclick=()=>app.activarAviso(JSON.stringify(paraAviso()));$('bq').onclick=()=>{app.quitarAviso();verAviso()}}
+ try{if(sessionStorage.conf){$('conf').open=true;delete sessionStorage.conf;setTimeout(()=>$('conf').scrollIntoView(),300)}}catch(e){}}
 let filas=[];
 // Un viaje puede ir por varios ramales de la misma línea: S.r es el primero que tiene las dos estaciones, y los trenes salen de todos.
-const S={r:D.ramales[0].id,a:'',z:'',d:tipo(ahora().f),fil:'',hora:'',sel:'',v:false,p:false,quedan:0,c:'',vuelta:null}; // c: línea del destino, si se llega combinando trenes. vuelta: la combinación de la que se está mirando un tramo.
+const S={r:D.ramales[0].id,a:'',z:'',d:tipo(ahora().f),fil:'',hora:'',sel:'',v:false,p:false,quedan:0,c:'',vuelta:null,man:false,rec:false}; // man: se eligió «Mañana». rec: el tren tocado muestra su recorrido. c: línea del destino, si se llega combinando trenes. vuelta: la combinación de la que se está mirando un tramo.
 const R=()=>D.ramales.find(r=>r.id==S.r)||D.ramales[0];
 const abiertas=r=>r.estaciones.filter(e=>!r.cerradas?.includes(e)),deLinea=l=>D.ramales.filter(r=>r.linea==l);
 const caminos=(a,z,l=R().linea)=>a==z?[]:deLinea(l).filter(r=>{const E=abiertas(r);return E.includes(a)&&E.includes(z)});
-const enPausa=r=>{const f=ahora().f;return r.suspendido&&f>=r.suspendido.desde&&f<=r.suspendido.hasta};
+const enPausa=r=>{const f=S.man?FV:ahora().f;return r.suspendido&&f>=r.suspendido.desde&&f<=r.suspendido.hasta};
 const masUno=f=>new Date(Date.parse(f+'T12:00:00Z')+864e5).toISOString().slice(0,10);
 // Si la próxima fecha con el cronograma elegido es víspera de un feriado. Hasta las 3 puede seguir valiendo el día anterior.
-function esVispera(){const n=ahora();let f=n.m<180?ayer(n.f):n.f;for(let k=0;tipo(f)!=S.d&&k<9;k++)f=masUno(f);return FER.includes(masUno(f))}
+function esVispera(){if(S.man)return FER.includes(masUno(FV));const n=ahora();let f=n.m<180?ayer(n.f):n.f;for(let k=0;tipo(f)!=S.d&&k<9;k++)f=masUno(f);return FER.includes(masUno(f))}
 // Un ramal puede traer ya cargado el horario que empieza más adelante: cada tabla dice desde o hasta qué fecha vale, y r.cambio, los datos del nuevo.
 // FV: la fecha de los trenes que se muestran. Si se elige un tipo de día que no es hoy, es la próxima fecha de ese tipo.
 let FV='';
@@ -6902,10 +6900,10 @@ const fechaDe=d=>{const h=ahora().f;let f=h;for(let k=0;tipo(f)!=d;k++){if(k>14)
 const vale=T=>!(T.desde&&FV<T.desde||T.hasta&&FV>T.hasta),datosDe=r=>r.cambio&&FV>=r.cambio.desde?{...r,...r.cambio}:r;
 const fechaLarga=f=>`${['domingo','lunes','martes','miércoles','jueves','viernes','sábado'][new Date(f+'T12:00:00Z').getUTCDay()]} ${+f.slice(8)}/${+f.slice(5,7)}`;
 // Después de medianoche, si todavía queda algún tren de la noche anterior.
-function deAnoche(n){const d=S.d,f=FV;FV=ayer(n.f);S.d=tipo(FV);const q=!!DIAS[S.d]&&(S.c?combinar():trenes()).some(t=>t.s>=n.m+1440);S.d=d;FV=f;return q}
+function deAnoche(n){const d=S.d,f=FV,m=S.man;S.man=false;FV=ayer(n.f);S.d=tipo(FV);const q=!!DIAS[S.d]&&(S.c?combinar():trenes()).some(t=>t.s>=n.m+1440);S.d=d;FV=f;S.man=m;return q}
 const paradas=t=>t.t.filter(x=>x!=null).length;
 // Todos los trenes de un ramal el día elegido, en un sentido o en los dos.
-function corren(r,sentido){const o=[];if(enPausa(r))return o;const E=r.estaciones,x=r.especiales[S.d],d=x?x.base:S.d=='dom'&&FER.includes(ahora().f)&&r.tablas.some(t=>t.dias.includes('fer'))?'fer':S.d,c=E.indexOf('Castelar');
+function corren(r,sentido){const o=[];if(enPausa(r))return o;const E=r.estaciones,x=r.especiales[S.d],d=x?x.base:S.d=='dom'&&FER.includes(S.man?FV:ahora().f)&&r.tablas.some(t=>t.dias.includes('fer'))?'fer':S.d,c=E.indexOf('Castelar');
   let vis=null;const vispera=()=>vis==null?vis=esVispera():vis; // vf: trenes que no corren si el día siguiente es feriado
   for(const T of r.tablas)if(vale(T)&&T.dias.includes(d)&&(!sentido||T.sentido==sentido))for(const y of T.trenes){
    if(x?.trenes&&!x.trenes.includes(y.n)||y.vf&&vispera())continue;
@@ -6930,7 +6928,7 @@ const seLlega=(l,a,l2,z)=>{const n=saltos(lugares(l,a));return D.ramales.some(r=
 function ir(l,a,l2,z){for(const[x,e]of lugares(l,a))for(const[y,f]of lugares(l2,z))if(x==y&&e!=f){const c=caminos(e,f,x)[0];if(c){Object.assign(S,{r:c.id,a:e,z:f,c:''});return true}}
  if(!seLlega(l,a,l2,z))return false;Object.assign(S,{r:deLinea(l).find(r=>abiertas(r).includes(a)).id,a,z,c:l2});return true}
 let hechas={k:'',v:[]};
-function combinar(){const l=R().linea,k=[ahora().f,FV,S.d,MARGEN,l,S.a,S.c,S.z].join('|');if(hechas.k==k)return hechas.v;
+function combinar(){const l=R().linea,k=[ahora().f,FV,S.d,S.man,MARGEN,l,S.a,S.c,S.z].join('|');if(hechas.k==k)return hechas.v;
  const ini=lugares(l,S.a),fin=lugares(S.c,S.z),A=saltos(ini),Z=saltos(fin),id=new Map(),num=(l,e)=>{const c=l+'|'+e;if(!id.has(c))id.set(c,id.size);return id.get(c)};
  const T=[],pasan=[];// pasan: trenes que tocan cada estación
  for(const r of D.ramales)if(A.has(r)&&Z.has(r)&&A.get(r)+Z.get(r)-1<=TRAMOS){const N=r.estaciones.map(e=>num(r.linea,e)),cer=r.estaciones.map(e=>!!r.cerradas?.includes(e));
@@ -6973,7 +6971,7 @@ function pasos(p,n,hoy){const d=$('pasos');d.textContent='';const pone=(q,tag,x,
   ponMarca(pone(d,'h3',nomL(x.l)),x.l);pone(d,'p',`Tren hacia ${x.hacia}, ramal ${x.r.nombre}.`,'d');
   const o=pone(d,'ol','','plano'),li=(e,h,c)=>{const q=pone(o,'li','',c);if(h!=null)pone(q,'b',hh(h));q.append(e)},ps=h=>hoy&&h<n.m?' ps':'';
   li(x.a,x.s,'en a ext'+ps(x.s));if(x.pasa>0)li(`${x.pasa} ${x.pasa==1?'estación intermedia':'estaciones intermedias'}`,null,'en');li(x.z,x.f,'en z ext'+ps(x.f));
-  const b=pone(d,'button',`Ver este tren, de ${x.a} a ${x.z}`);b.type='button';b.onclick=()=>{const v={r:S.r,a:S.a,z:S.z,c:S.c,fil:S.fil,hora:S.hora,sel:S.sel};Object.assign(S,selTramo(x),{c:'',fil:'',sel:x.t.n,v:false,p:false});S.vuelta={v,k:clave(S)};ver();scrollTo(0,0)}})}
+  const b=pone(d,'button',`Ver este tren, de ${x.a} a ${x.z}`);b.type='button';b.onclick=()=>{const v={r:S.r,a:S.a,z:S.z,c:S.c,fil:S.fil,hora:S.hora,sel:S.sel};Object.assign(S,selTramo(x),{c:'',fil:'',sel:x.t.n,v:false,p:false,rec:true});S.vuelta={v,k:clave(S),n:x.t.n};ver();scrollTo(0,0)}})}
 function volver(){const v=S.vuelta;if(!v)return;Object.assign(S,v.v);S.vuelta=null;ver();scrollTo(0,0)}
 // Los tramos que comparten cuadro de tarifas se pagan como un solo viaje; los demás, por separado.
 function boletos(p){const cu=r=>r.tarifas.sinSeccion?r.id:r.linea=='roca'?'roca':r.hoja||r.id,g=[];
@@ -6987,7 +6985,8 @@ function tarifaCombi(p){const b=boletos(p),t=b.reduce((s,x)=>s+x.t,0),ef=b.reduc
 let RELOJ=0; // salida del tren que mandó el reloj, mientras siga siendo el que se muestra
 let HORA='',ELEGIDO=null; // HORA: salida del tren tocado, para guardarla en un favorito
 const elegido=()=>ELEGIDO;
-function momento(t,n,hoy){let f=n.f;if(!hoy){let k=0;do f=new Date(Date.parse(f+'T12:00:00Z')+864e5).toISOString().slice(0,10);while((tipo(f)!=S.d||FER.includes(f)&&caminos(S.a,S.z).some(r=>r.tablas.some(t=>t.dias.includes('fer'))))&&++k<8);if(tipo(f)!=S.d)return null}
+function fechaTren(n,hoy){let f=n.f;if(S.man)return FV;if(!hoy){let k=0;do f=masUno(f);while((tipo(f)!=S.d||FER.includes(f)&&caminos(S.a,S.z).some(r=>r.tablas.some(t=>t.dias.includes('fer'))))&&++k<8);if(tipo(f)!=S.d)return null}return f}
+function momento(t,n,hoy){const f=fechaTren(n,hoy);if(!f)return null;
  const sale=Date.parse(f+'T00:00:00-03:00')+t.s*6e4;return sale>Date.now()?{sale}:null}
 // Deja una partida y un destino que se unan con un tren directo.
 function acomodar(){if(S.c){if(LINEAS.some(x=>x.id==S.c)&&abiertas(R()).includes(S.a)&&seLlega(R().linea,S.a,S.c,S.z))return;S.c=''}
@@ -7029,30 +7028,44 @@ function toca(x,l,rs){const t=todoTexto(x),m=nombra(l,t),U=rs.filter(r=>r.linea=
  if(!m.size)return!otro.length||otro.some(r=>U.includes(r));
  return U.some(r=>[...m].filter(e=>r.estaciones.includes(e)||r.sinServicio.includes(e)).length>=Math.min(2,m.size))}
 const fechaNov=t=>{const d=new Date(t-108e5).toISOString(),h=ahora().f;return`${d.slice(0,10)==h?'hoy':`el ${+d.slice(8,10)}/${+d.slice(5,7)}`} a las ${d.slice(11,16)}`};
-function novedades(rs,ls){const ks=[...new Set(ls.map(fuenteNov))].filter(Boolean),u=$('urge'),d=$('nl'),pone=(q,tag,x,c)=>{const e=document.createElement(tag);if(x)e.textContent=x;if(c)e.className=c;q.append(e);return e};u.textContent=d.textContent='';
- const texto=(q,x)=>{for(const p of x.x){const e=pone(q,'p');for(const[a,b]of p)if(b){const k=pone(e,'a',a);k.href=b}else e.append(a)}};
+function novedades(rs,ls){const ks=[...new Set(ls.map(fuenteNov))].filter(Boolean),d=$('nl'),pone=(q,tag,x,c)=>{const e=document.createElement(tag);if(x)e.textContent=x;if(c)e.className=c;q.append(e);return e};d.textContent='';
  const vivas=[];let hay=0,otras=0;
  for(const l of ls){const g=NOV[fuenteNov(l)],it=app&&g?.v?.[l],n=nomL(l);
   if(!fuenteNov(l)||!app||!it){const p=pone(d,'p',!app?`${n}: `:!fuenteNov(l)?`${n}: la app no puede leer las novedades de ${LINEAS.find(x=>x.id==l).operador}. `:pedidas[fuenteNov(l)]?`${n}: consultando. `:`${n}: no se pudieron leer las novedades. `,'g'),a=pone(ponMarca(p,l),'a','Ver la página oficial');a.href=pagNov(l);continue}
   const fresca=Date.now()-g.t<DIA,si=it.filter(x=>toca(x,l,rs)),no=it.filter(x=>!si.includes(x)),ya=fresca?si.filter(x=>x.n==2):[];hay+=it.length;
   if(fresca)si.forEach(x=>vivas.push({l,x}));
-  ya.forEach(x=>{const largo=ya.length>2||todoTexto(x).length>260,q=pone(u,largo&&x.t&&x.x.length?'details':'div','','aviso');if(q.nodeName=='DETAILS'){pone(q,'summary',x.t);q.open=ABIERTAS.has(x.t);q.ontoggle=()=>ABIERTAS[q.open?'add':'delete'](x.t)}else if(x.t)pone(pone(q,'p'),'b',x.t);texto(q,x)});
   const resto=[...si.filter(x=>!ya.includes(x)),...no];otras+=resto.length;
   if(!it.length)ponMarca(pone(d,'p',`${n}: sin novedades publicadas.`,'g'),l);else if(!resto.length)ponMarca(pone(d,'p',`${n}: ya ves arriba todo lo publicado.`,'g'),l);else if(ls.length>1||ya.length)ponMarca(pone(d,'p',ya.length?`${n}, además de lo que ves arriba:`:n+':','g'),l);
-  for(const x of resto){const q=pone(d,'div','','n');if(x.t)pone(q,'h3',x.t);texto(q,x)}}
- const nombre=ls.length==1?nomL(ls[0]).replace(/^L/,'l').replace(/^T/,'T'):'tus líneas',de=ls.length==1?(ls[0]=='costa'?'del ':'de la '):'de ',s=$('novs').querySelector('summary');s.textContent=`${otras<hay?'Más novedades':'Novedades'} ${de}${nombre} `;if(otras)pone(s,'b',String(otras));
+  for(const x of resto){const q=pone(d,'div','','n');if(x.t)pone(q,'h3',x.t);texto(q,x.x)}}
+ OTRAS=otras;const nombre=ls.length==1?nomL(ls[0]).replace(/^L/,'l').replace(/^T/,'T'):'tus líneas',de=ls.length==1?(ls[0]=='costa'?'del ':'de la '):'de ',s=$('novs').querySelector('summary');s.textContent=`${otras<hay?'Más novedades':'Novedades'} ${de}${nombre} `;if(otras)pone(s,'b',String(otras));
  const G=ks.map(k=>NOV[k]).filter(g=>g?.t),t=G.length?Math.min(...G.map(g=>g.t)):0,mal=ks.some(k=>NOV[k]?.falla>(NOV[k]?.t||0)),mod=ks.includes('ta')&&NOV.ta?.mod?Date.parse(NOV.ta.mod):0;
  $('ne').textContent=!app?'La página web no puede leer las novedades por su cuenta.':!ks.length?'':[ks.some(k=>pedidas[k])?'Consultando.':mal?'No se pudo consultar la última vez.':'',t?`Consultadas ${fechaNov(t)}${Date.now()-t>DIA?'; pueden haber cambiado':''}.`:'',mod?`Trenes Argentinos actualizó su página ${fechaNov(mod)}.`:''].filter(Boolean).join(' ');
  $('nb').hidden=!app?.novedades||!ks.length;$('nb').disabled=ks.some(k=>pedidas[k]);$('nb').onclick=()=>{pedirNov(ks,true);ver()};
  return vivas}
-const ABIERTAS=new Set();
+let OTRAS=0,AV='';
+const texto=(q,x)=>{for(const p of x){const e=document.createElement('p');q.append(e);for(const[a,b]of p)if(b){const k=document.createElement('a');k.textContent=a;k.href=b;e.append(k)}else e.append(a)}};
+// Si una novedad dice que hoy no hay servicio o está limitado. Las que empiezan otro día, o ya terminaron, no cuentan.
+const MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+function grave(t){if(!/interrump|suspend|limitad|cancelad|demora|no (hay|habrá) (servicio|trenes)|no circul|medida de fuerza/i.test(t))return false;
+ const f=[...t.matchAll(/(\d{1,2})(?:\/(\d{1,2})| de ([a-z]+))/gi)].map(m=>[+m[1],m[2]?+m[2]:MES.indexOf(m[3].toLowerCase())+1]).filter(m=>m[1]>0&&m[1]<13),dia=x=>{const[y,m]=FV.split('-').map(Number),d=x[1]-m,a=d<-6?y+1:d>6?y-1:y;return`${a}-${String(x[1]).padStart(2,'0')}-${String(x[0]).padStart(2,'0')}`};
+ const hasta=/^[^.]{0,60}\bhasta el/i.test(t)&&f.length==1;if(!f.length)return true;if(hasta)return FV<=dia(f[0]);if(!/\b(desde el|del?|a partir del?) (lunes |martes |mi[eé]rcoles |jueves |viernes |s[aá]bado |domingo )?\d/i.test(t))return true;
+ return FV>=dia(f[0])&&!(/\b(al|hasta el)\b/i.test(t)&&f[1]&&FV>dia(f[1]))}
+// Un solo renglón con lo que toca al viaje. Se abre solo cuando el servicio está interrumpido o limitado, hasta que la persona lo cierra.
+function avisos(it){const d=$('av'),l=$('al');it.sort((a,b)=>!!b.g-!!a.g||(b.c||0)-(a.c||0));d.hidden=!it.length;
+ const corto=q=>q.t&&!/^ramal(es)? /i.test(q.t)||!q.x?.length?q.t:junta(q.x[0].map(y=>y[0]).join('')),k=JSON.stringify([it,OTRAS,clave(S)]);if(k==AV)return;AV=k;l.textContent='';if(!it.length)return;
+ const g=it.filter(q=>q.g).map(corto).join('|'),no=leer('cerrado');d.open=!!g&&g!=no;d.dataset.t=corto(it[0]);d.dataset.g=g;$('an').textContent=it.length>1?it.length:'';ponerTitulo();
+ for(const q of it){const e=document.createElement('div');e.className='it';if(q.t){const h=document.createElement(q.x?.length?'h3':'p');h.textContent=q.t;e.append(h)}if(q.x)texto(e,q.x);l.append(e)}
+ if(OTRAS){const b=document.createElement('button');b.type='button';b.textContent=OTRAS==1?'Ver otra novedad de la línea':`Ver otras ${OTRAS} novedades`;b.onclick=()=>{$('novs').open=true;$('novs').scrollIntoView({block:'start'})};l.append(b)}}
+const ponerTitulo=()=>$('at').textContent=$('av').open?'Avisos de tu viaje':$('av').dataset.t||'';
+$('av').ontoggle=ponerTitulo;$('av').querySelector('summary').onclick=()=>{const g=$('av').dataset.g;if(g)guardar('cerrado',$('av').open?g:'')};
 // El último del día se ve siempre; se destaca si sale en menos de una hora o si es el que se está mirando.
 function ultimo(todos,p,n,hoy,sig){if(todos.length<2)return'';const u=todos.reduce((a,b)=>b.s>=a.s?b:a),q=S.c?'viaje':'tren',f=u.s-n.m,tarde=u.s>=1440?', después de medianoche':'';if(hoy&&f<0)return'';if(sig&&sig.s==u.s&&sig!=p)return`<p class="ult${hoy&&f<=60?' ya':''}">Ese es el último ${q} ${hoy?'de hoy':'del día'}.</p>`;
  return p?.s==u.s?`<p class="ult ya">Es el último ${q} ${hoy?'de hoy':'del día'}.</p>`:hoy&&f<=60?`<p class="ult ya">El último ${q} de hoy sale a las ${hh(u.s)}, en ${dur(f)}.</p>`:`<p class="ult">Último ${q} ${hoy?'de hoy':'del día'}: ${hh(u.s)}${tarde}.</p>`}
 let BASE='',guardada=null; // BASE: último viaje directo, que es el que conocen Android y el reloj
 let PAR=''; // De madrugada, al cambiar de viaje, puede quedar algún tren de la noche anterior aunque en el otro ya no.
-function ver(){acomodar();const r=R();{const k=[S.r,S.a,S.z,S.c].join('|'),n=ahora();if(PAR&&k!=PAR&&n.m<180&&!S.sel&&(S.d==tipo(n.f)||S.d==tipo(ayer(n.f))))S.d=diaHoy();PAR=k}if(S.vuelta&&clave(S)!=S.vuelta.k)S.vuelta=null;
- if(!DIAS[S.d])S.d=tipo(ahora().f);
+function ver(){acomodar();const r=R();{const k=[S.r,S.a,S.z,S.c].join('|'),n=ahora();if(PAR&&k!=PAR&&n.m<180&&!S.sel&&!S.man&&(S.d==tipo(n.f)||S.d==tipo(ayer(n.f))))S.d=diaHoy();PAR=k}if(S.vuelta&&clave(S)!=S.vuelta.k)S.vuelta=null;
+ {const m=masUno(ahora().f);if(S.man)S.d=tipo(m);else if(ESP[m]&&S.d==m)S.man=true}
+ if(!DIAS[S.d]&&!S.man)S.d=tipo(ahora().f);
  $('f').className=S.fil?'con':'';$('lt').hidden=!S.fil;
  pon('linea',LINEAS.map(x=>op(x.id,x.nombre,r.linea)).join(''));$('desde').textContent=S.a;$('hasta').textContent=S.z;
  pon('filtro',op('','Todos los trenes',S.fil)+op('sale','Salir a partir de',S.fil)+op('llega','Llegar antes de',S.fil));
@@ -7060,56 +7073,66 @@ function ver(){acomodar();const r=R();{const k=[S.r,S.a,S.z,S.c].join('|'),n=aho
  if(!S.c){BASE=clave(viajeActual());try{localStorage.sarmiento=JSON.stringify(viajeActual())}catch(x){}
   app?.estado(JSON.stringify(viajeActual()))}
  {const g=S.c?{...viajeActual(),base:BASE}:S.vuelta?{...S.vuelta.v,modo:'viaje',base:BASE}:null,t=JSON.stringify(g);if(t!==guardada){guardada=t;guardar('combi',g)}}
- const n=ahora();FV=fechaDe(S.d);if(n.m<180&&tipo(ayer(n.f))==S.d&&deAnoche(n)){n.f=FV=ayer(n.f);n.m+=1440}const todos=S.c?combinar():trenes();
- const hoy=tipo(n.f)==S.d,[h,mi]=S.hora.split(':');
- pon('dia',Object.entries(DIAS).map(([k,v])=>op(k,k==tipo(n.f)?'Hoy: '+v.toLowerCase():v,S.d)).join(''));
+ const n=ahora();FV=S.man?masUno(n.f):fechaDe(S.d);if(!S.man&&n.m<180&&tipo(ayer(n.f))==S.d&&deAnoche(n)){n.f=FV=ayer(n.f);n.m+=1440}const todos=S.c?combinar():trenes();
+ const hoy=!S.man&&tipo(n.f)==S.d,[h,mi]=S.hora.split(':');
+ {const m=masUno(ahora().f),D=Object.entries(DIAS).filter(([k])=>k!=m),h=D.filter(([k])=>k==tipo(n.f));pon('dia',[...h.map(([k,v])=>op(k,'Hoy: '+v.toLowerCase(),S.man?'man':S.d)),op('man','Mañana: '+fechaLarga(m),S.man?'man':''),...D.filter(x=>!h.includes(x)).map(([k,v])=>op(k,v,S.man?'':S.d))].join(''))}
  // Entre las 0:00 y las 2:00 solo circulan los últimos trenes del día elegido.
  let T=S.fil&&S.hora?h*60+ +mi:null;if(T!=null&&T<120)T+=1440;
  const sirve=t=>T==null||(S.fil=='sale'?t.s>=T:t.l<=T),v=todos.filter(sirve),q=hoy?v.filter(t=>t.s<n.m):[],viv=hoy?v.filter(t=>t.s>=n.m):v;
- let p=v.find(t=>t.n==S.sel);if(!p){S.sel='';p=S.fil=='llega'?viv[viv.length-1]:viv[0]}
+ // x: el tren tocado en la lista. prox: el que muestra la tarjeta, que es el próximo; si se vino a mirar un tramo de una combinación, es ese tren.
+ const x=v.find(t=>t.n==S.sel)||null;if(!x)S.sel='';const tramo=!!(x&&S.vuelta&&S.vuelta.n==x.n),prox=tramo?x:S.fil=='llega'?viv[viv.length-1]:viv[0],p=x||prox;
  // Con filtro, la notificación también tiene que mostrar el tren que se ve arriba, salvo que ya sea el próximo.
- ELEGIDO=p&&(S.sel||T!=null&&!(hoy&&p==todos.find(t=>t.s>=n.m)))?momento(p,n,hoy):null;HORA=S.sel&&p?hh(p.s):'';if(RELOJ&&RELOJ!=ELEGIDO?.sale){app.olvidar(String(RELOJ));RELOJ=0}const dn=DIAS[S.d].toLowerCase();
+ ELEGIDO=p&&(S.sel||T!=null&&!(hoy&&p==todos.find(t=>t.s>=n.m)))?momento(p,n,hoy):null;HORA=S.sel&&p?hh(p.s):'';if(RELOJ&&RELOJ!=ELEGIDO?.sale){app.olvidar(String(RELOJ));RELOJ=0}const dn=S.man?`mañana, ${fechaLarga(FV)}`:DIAS[S.d].toLowerCase();
  $('bv').textContent=`${S.a} → ${S.z}`;$('bd').textContent=(hoy?'Hoy, ':'')+dn+(T==null?'':S.fil=='sale'?`, desde las ${hh(T)}`:`, para llegar antes de las ${hh(T)}`);{const x=$('bd').textContent;$('bd').innerHTML=[...new Set([r.linea,S.c].filter(Boolean))].map(l=>`<span class="nl">${marca(l)}${nomLinea(l)}</span>`).join(' y ')+', ';$('bd').append(x[0].toLowerCase()+x.slice(1))}$('ml').innerHTML=marca(r.linea);favoritos();
  const rs=!S.c?caminos(S.a,S.z):[...new Set(p||todos[0]?(p||todos[0]).tramos.map(x=>x.r):D.ramales.filter(x=>x.suspendido&&enPausa(x)&&(x.linea==r.linea||x.linea==S.c)))];COMBI=S.c&&p?{v:p,n,hoy}:null;
  const esp=rs.some(x=>x.especiales[S.d]),usa=rs.length?rs:[r],ls=[...new Set([r.linea,...usa.map(x=>x.linea),...(S.c?[S.c]:[])])];pedirNov([...new Set(ls.map(fuenteNov))]);
  // Lo que ya dice una novedad recién leída no se repite con el aviso que trae la app.
  const vivas=novedades(usa,ls),dicho=(x,t)=>t&&!vivas.some(v=>{if(v.l!=x.linea||v.x.n<2)return false;const w=todoTexto(v.x),m=nombra(x.linea,w);return sinTilde(w).includes(sinTilde(x.nombre))||[...nombra(x.linea,t)].filter(e=>m.has(e)).length>1})?t:'';
- const av=[...new Set(rs.flatMap(x=>[x.cambio&&FV<x.cambio.desde?`Desde el ${fechaLarga(x.cambio.desde)} hay otro horario en ${x.nombre}. La app lo aplica sola ese día.`:x.cambio&&ahora().f<x.cambio.desde?`Este es el horario de ${x.nombre} que empieza el ${fechaLarga(x.cambio.desde)}.`:'',dicho(x,datosDe(x).aviso),x.especiales[S.d]?.aviso,x.suspendido&&n.f<=x.suspendido.hasta?dicho(x,x.suspendido.texto):'']))];if(rs.some(x=>x.pendiente))av.push('La app no pudo leer los últimos datos de este ramal en la página oficial. Lo que ves puede estar desactualizado.');if(/-12-31$|-01-01$/.test(n.f))av.push('Hoy puede haber un cronograma especial por las fiestas que esta app no tiene cargado.');
- $('aviso').textContent=av.filter(Boolean).join(' ');
+ const it=[],usadas=new Set(),app1=(t,c)=>t&&!it.some(q=>q.t==t)&&it.push({t,c});
+ for(const y of rs){const c=y.cambio;if(!c||ahora().f>=c.desde)continue;
+  // Si la empresa publicó una novedad sobre ese cambio, va en el mismo aviso.
+  const q={c:1,t:FV<c.desde?`Cambia el horario el ${fechaLarga(c.desde)}`:`Este horario empieza el ${fechaLarga(c.desde)}`,x:[]},f=new RegExp(`(^|\\D)0?${+c.desde.slice(8)}/0?${+c.desde.slice(5,7)}(?!\\d)`);
+  for(const w of vivas)if(w.l==y.linea&&w.x.n>1&&f.test(todoTexto(w.x))&&/cronograma|horario/i.test(todoTexto(w.x))){usadas.add(w.x);q.x.push(...w.x.x)}
+  if(!q.x.length)q.x.push([[`${y.nombre} tiene otro horario desde ese día.`]]);if(FV<c.desde)q.x.push([['La app lo aplica sola ese día.']]);it.push(q)}
+ for(const w of vivas)if(w.x.n>1&&!usadas.has(w.x))it.push({t:w.x.t,x:w.x.x,g:grave(todoTexto(w.x))});
+ for(const y of rs){const c=y.cambio;if(!(c&&ahora().f<c.desde))app1(dicho(y,datosDe(y).aviso));app1(y.especiales[S.d]?.aviso,2);if(y.suspendido&&n.f<=y.suspendido.hasta){const t=dicho(y,y.suspendido.texto);if(t&&!it.some(q=>q.t==t))it.push({t,g:FV>=y.suspendido.desde&&FV<=y.suspendido.hasta})}}
+ if(rs.some(y=>y.pendiente))app1('La app no pudo leer los últimos datos de este ramal en la página oficial. Lo que ves puede estar desactualizado.',2);if(/-12-31$|-01-01$/.test(hoy?n.f:FV))app1(`${hoy?'Hoy':'Ese día'} puede haber un cronograma especial por las fiestas que esta app no tiene cargado.`,2);
+ avisos(it);
  const pasada=hoy&&S.fil=='sale'&&T!=null&&T<=n.m; // la hora del filtro ya pasó: vale el próximo tren desde ahora
  const cond=T==null?'':S.fil=='sale'?` a partir de las ${hh(T)}`:` que lleguen antes de las ${hh(T)}`;
  // Si se puede ir por dos caminos, se dice por cuál va cada tren.
  const vias=!S.c&&new Set(todos.map(t=>t.r.via).filter(Boolean)).size>1,via=t=>S.c?`con ${cambios(t.cambios)}`.replace('con sin','sin'):vias&&t.r.via?`vía ${t.r.via}`:'';
- const post=p?viv.filter(t=>t.s>p.s)[0]:null;
+ const post=prox?viv.filter(t=>t.s>prox.s)[0]:null;
  // Sin un tren elegido, se ofrece el que sale o salió más cerca de ahora: es común avisar cuando el tren ya arrancó.
- const cerca=[...todos].filter(t=>t.l>n.m).sort((x,y)=>Math.abs(x.s-n.m)-Math.abs(y.s-n.m))[0],elegido=S.sel||S.fil?p:cerca,sub=!S.c&&hoy&&elegido&&elegido.l>n.m&&elegido.s-n.m<=20?elegido:null;
- const ref=p&&T!=null&&S.fil=='sale'&&!S.sel&&!pasada?` Son ${dur(p.s-T)} después de las ${hh(T)}.`.replace(/ Son 0 min.*/,''):'';
+ const cerca=[...todos].filter(t=>t.l>n.m).sort((x,y)=>Math.abs(x.s-n.m)-Math.abs(y.s-n.m))[0],elegido=tramo||S.fil?prox:cerca,subible=t=>!S.c&&hoy&&t&&t.l>n.m&&t.s-n.m<=20,sub=!S.c&&hoy&&elegido&&elegido.l>n.m&&elegido.s-n.m<=20?elegido:null;
+ const ref=prox&&T!=null&&S.fil=='sale'&&!tramo&&!pasada?` Son ${dur(prox.s-T)} después de las ${hh(T)}.`.replace(/ Son 0 min.*/,''):'';
  $('prox').innerHTML=!todos.length?`<p><b>No hay ${S.c?'combinaciones':'trenes directos'} de ${S.a} a ${S.z} para este día.</b> Probá con otro día u otra estación.</p>`
-  :!p?`<p><b>${hoy&&!cond?'Ya no quedan trenes programados para hoy.':hoy&&v.length?`Los trenes${cond} ya salieron.`:`No hay trenes${cond}.`}</b> ${cond?'Probá con otra hora.':`El último salió a las ${hh(todos[todos.length-1].s)}.`}</p>`
-  :(hoy&&p.s<n.m?`<p>Tren elegido a ${S.z}</p><p class="hora">${hh(p.s)}</p><p>Ya salió de ${S.a} hace ${dur(n.m-p.s)}. Llega a ${S.z} a las ${hh(p.l)}.</p>`
-  :hoy?`<p>${S.sel?S.c?'Viaje elegido':'Tren elegido':S.fil=='llega'?`Último ${S.c?'viaje':'tren'} que te sirve`:cond&&!pasada?(S.c?'Primer viaje':'Primer tren')+cond:S.c?'Próximo viaje':'Próximo tren'} a ${S.z}</p><p class="hora">${falta(p.s-n.m)}</p><p>Sale de ${S.a} a las ${hh(p.s)} y llega a ${S.z} a las ${hh(p.l)}${via(p)&&', '+via(p)}.${ref}</p>`
-  :`<p>${S.sel?'Tren elegido':S.fil=='llega'?'Último tren que te sirve':'Primer tren'+(S.fil=='sale'?cond:'')} a ${S.z}, ${dn}</p><p class="hora">${hh(p.s)}</p><p>Sale de ${S.a} y llega a ${S.z} a las ${hh(p.l)}${via(p)&&', '+via(p)}.${ref}</p>`)
-  +(post&&S.fil!='llega'?`<p class="otros">El siguiente sale a las ${hh(post.s)}${hoy?`, en ${dur(post.s-n.m)}`:`, ${dur(post.s-p.s)} después`}.</p>`:'')
-  +(todos.length&&(p||cond)?ultimo(todos,p,n,hoy,S.fil!='llega'&&post):'')
-  +(S.sel&&p?`<button type="button" id="soltar">Volver al próximo ${S.c?'viaje':'tren'}</button>`:'')
+  :!prox?`<p><b>${hoy&&!cond?'Ya no quedan trenes programados para hoy.':hoy&&v.length?`Los trenes${cond} ya salieron.`:`No hay trenes${cond}.`}</b> ${cond?'Probá con otra hora.':`El último salió a las ${hh(todos[todos.length-1].s)}.`}</p>`
+  :(hoy&&prox.s<n.m?`<p>Tren elegido a ${S.z}</p><p class="hora">${hh(prox.s)}</p><p>Ya salió de ${S.a} hace ${dur(n.m-prox.s)}. Llega a ${S.z} a las ${hh(prox.l)}.</p>`
+  :hoy?`<p>${tramo?S.c?'Viaje elegido':'Tren elegido':S.fil=='llega'?`Último ${S.c?'viaje':'tren'} que te sirve`:cond&&!pasada?(S.c?'Primer viaje':'Primer tren')+cond:S.c?'Próximo viaje':'Próximo tren'} a ${S.z}</p><p class="hora">${falta(prox.s-n.m)}</p><p>Sale de ${S.a} a las ${hh(prox.s)} y llega a ${S.z} a las ${hh(prox.l)}${via(prox)&&', '+via(prox)}.${ref}</p>`
+  :`<p>${tramo?'Tren elegido':S.fil=='llega'?'Último tren que te sirve':'Primer tren'+(S.fil=='sale'?cond:'')} a ${S.z}, ${dn}</p><p class="hora">${hh(prox.s)}</p><p>Sale de ${S.a} y llega a ${S.z} a las ${hh(prox.l)}${via(prox)&&', '+via(prox)}.${ref}</p>`)
+  +(post&&S.fil!='llega'?`<p class="otros">El siguiente sale a las ${hh(post.s)}${hoy?`, en ${dur(post.s-n.m)}`:`, ${dur(post.s-prox.s)} después`}.</p>`:'')
+  +(todos.length&&(p||cond)?ultimo(todos,prox,n,hoy,S.fil!='llega'&&post):'')
+  +(S.c&&prox?`<p class="otros">${dondeCambia(prox)}</p><button type="button" id="vc">Ver los cambios de tren</button>`:'')
   +(S.vuelta?'<button type="button" id="volver">Volver al viaje con combinación</button>':'');
  if(S.vuelta)$('volver').onclick=volver;
- if(S.sel&&p)$('soltar').onclick=()=>{S.sel='';ver()};
+ if($('vc'))$('vc').onclick=()=>{S.sel=prox.n;ver();$('acc').previousSibling.scrollIntoView({block:'start'})};
  if(app&&sub){const b=document.createElement('button');b.type='button';b.id='subi';b.textContent=`Me subí al tren de las ${hh(sub.s)}`;b.onclick=()=>subir(sub,n);$('prox').append(b)}
- $('cuerpo').className=S.c?'w combi':'w';$('recorrido').hidden=!!S.c&&!enViaje();$('pasos').hidden=$('margen').hidden=!S.c||!p;$('tarifa').hidden=!!S.c&&!p;
+ $('cuerpo').className=S.c?'w combi':'w';$('pasos').hidden=!S.c||!x;$('margen').hidden=!S.c||!p;$('tarifa').hidden=!!S.c&&!p;
  if(S.c){if(p){pasos(p,n,hoy);pon('mm',[3,5,10,15,20].map(x=>op(x,dur(x),MARGEN)).join(''));pon('tarifa',tarifaCombi(p))}}else recorrido(p,r,n,hoy);
  const rp=datosDe(p&&!S.c?p.r:r),F=r.tarifas;
- $('titulo').textContent=`${DIAS[S.d]}: ${v.length} ${S.c?v.length==1?'viaje':'viajes':v.length==1?'tren':'trenes'} de ${S.a} a ${S.z}${cond.replace('lleguen','llegan')}`;
+ $('titulo').textContent=hoy&&!S.v&&!cond?`Próximos ${S.c?'viajes':'trenes'}`:`${dn[0].toUpperCase()+dn.slice(1)}: ${v.length} ${S.c?v.length==1?'viaje':'viajes':v.length==1?'tren':'trenes'}${cond.replace('lleguen',v.length==1?'llega':'llegan')}`;
+ $('titulo').hidden=$('lista').parentNode.hidden=!v.length;$('toca').textContent=!v.length?'':S.c?'Tocá un viaje para ver los cambios de tren.':app?'Tocá un tren para ver sus opciones.':movil.matches?'Tocá un tren para ver su recorrido.':'';
  // Se muestran los 4 más cercanos; el resto, solo si la persona lo pide.
- const orden=S.fil=='llega'?[...v].reverse():v,fut=orden.filter(t=>!hoy||t.s>=n.m),corta=fut.slice(0,4),L=S.v?(S.p?orden:fut):corta;
+ const orden=S.fil=='llega'?[...v].reverse():v,fut=orden.filter(t=>!hoy||t.s>=n.m),corta=fut.slice(0,4),base=S.v?(S.p?orden:fut):corta,L=x&&!base.includes(x)?orden.filter(t=>t==x||base.includes(t)):base;
  $('previos').hidden=!S.v||!q.length;$('previos').textContent=(S.p?'Ocultar ':'Ver ')+(q.length==1?'el tren que ya salió':`los ${q.length} trenes que ya salieron`);$('previos').setAttribute('aria-expanded',S.p);
  S.quedan=fut.length;$('mas').hidden=v.length<=corta.length;$('mas').textContent=S.v?'Mostrar solo los próximos 4':fut.length>4?`Ver los ${fut.length} trenes que quedan`:'Ver la lista completa';if(!hoy&&!S.v)$('mas').textContent=`Ver los ${v.length} trenes`;$('mas').setAttribute('aria-expanded',S.v);
- filas=orden;$('lista').innerHTML=L.map(t=>`<tr data-n="${t.n}" class="${t==p?'sig':hoy&&t.s<n.m?'pas':''}"><td><button type="button" aria-label="Elegir el tren de las ${hh(t.s)}">${hh(t.s)}</button></td><td>${hh(t.l)}${via(t)&&`<small>${via(t)}</small>`}</td><td>${dur(t.l-t.s)}</td><td>${!hoy?'-':t.s<n.m?'Ya salió':falta(t.s-n.m)}</td></tr>`).join('');
+ filas=orden;lista(L,x,n,hoy,via);if(x)opciones(x,n,hoy,subible(x));
  const lin=LINEAS.find(l=>l.id==r.linea);$('oper').textContent=lin.operador||'Trenes Argentinos';$('nov').href=lin.novedades||'https://www.argentina.gob.ar/modificaciones-en-el-servicio-y-novedades';
  if(S.c){$('fuente').innerHTML=`${rs.length?'Fuentes: ':''}${rs.map(datosDe).map(x=>`<a href="${x.url}">horario oficial ${x.nombre}</a>, vigente desde el ${x.vigencia}`).join('; ')}${rs.length?`. Consultadas el ${D.consultado}. `:''}Los cambios de tren los calcula la app: si un tren se demora, podés perder la combinación.`+(esp?' Para el 24 y 25 de diciembre, revisá las páginas oficiales.':'');
   const o=[...new Set(['Trenes Argentinos',...rs.map(x=>LINEAS.find(l=>l.id==x.linea).operador).filter(Boolean)])];$('oper').textContent=o.join(' ni de ')}
  else $('fuente').innerHTML=`Fuente: <a href="${rp.url}">horario oficial ${rp.nombre}</a>, vigente desde el ${rp.vigencia}, y <a href="${F.url}">cuadro de tarifas</a>${F.vigencia?`, vigente desde el ${F.vigencia}`:''}. ${lin.operador||'Trenes Argentinos'}, consultado el ${D.consultado}.`+(r.pendiente?` Para verificar: <a href="${r.pagina}">página oficial del ramal</a>.`:'')+(esp?` Cambios del 24 y 25 de diciembre: <a href="${lin.novedades||r.pagina}">página oficial ${lin.operador?`de ${lin.operador}`:'del ramal'}</a>.`:'');
- $('nota').textContent=[...new Set(rs.map(x=>x.nota).filter(Boolean))].join(' ');if(app){verAviso();salida(viv,p,n,hoy)}verViaje()}
+ $('nota').textContent=[...new Set(rs.map(x=>x.nota).filter(Boolean))].join(' ');pendiente();verViaje();ubicar(x)}
 function recorrido(p,r,n,hoy){const rp=p?p.r:r,e=rp.estaciones,i=e.indexOf(S.a),j=e.indexOf(S.z),lo=Math.min(i,j),hi=Math.max(i,j);
  // El recorrido va en el sentido del viaje, con la hora del tren elegido en cada estación.
  const ida=i<j,ord=e.map((_,k)=>k),sin=rp.sinServicio.map(x=>`<li class="no">${x} (sin servicio)</li>`);if(!ida){ord.reverse();sin.reverse()}
@@ -7120,15 +7143,46 @@ function recorrido(p,r,n,hoy){const rp=p?p.r:r,e=rp.estaciones,i=e.indexOf(S.a),
  for(const[id,l,ab,c]of[['ra',antes,verPrev,['anterior','anteriores']],['rz',desp,verPost,['siguiente','siguientes']]]){$(id).hidden=!l.length;$(id).setAttribute('aria-expanded',ab);$(id).textContent=`${ab?'Ocultar':'Ver'} ${l.length==1?'la estación '+c[0]:`las ${l.length} estaciones ${c[1]}`}`}
  $('tr').textContent=p?`Recorrido del tren de las ${hh(p.s)}`:'Recorrido';$('sr').innerHTML=p?`<b>${rp.nombre}</b>${rp.sinNumero?'':`Tren ${p.n}. `}Hora programada en cada estación.`:'';
  const F=r.tarifas,ti=r.estaciones.indexOf(S.a),tj=r.estaciones.indexOf(S.z),sec=F.secciones[Math.max(ti,tj)-1][Math.min(ti,tj)],t=F.precios[sec-1];pon('tarifa',!t?`<summary>Tarifa no publicada</summary><p class="d">El cuadro oficial no incluye el tramo de ${S.a} a ${S.z}.</p>`:`<summary>Tarifa <b>${pesos(t)}</b> con SUBE registrada</summary><p>SUBE sin registrar <strong>${pesos(t*2)}</strong></p>${F.efectivo===0?'':`<p>En efectivo <strong>${pesos(F.efectivo??t*2)}</strong></p>`}<p class="d">Un viaje de ${S.a} a ${S.z}${F.sinSeccion?'':`, ${sec}ª sección`}.${F.efectivo===0?' El cuadro oficial no indica el precio en efectivo.':''} No incluye descuentos ni tarifa social.${F.estimada?' La sección está calculada por la distancia entre estaciones, porque la empresa no publica el cuadro.':''}</p>`);}
-// Aviso para salir: suena una sola vez, para un tren, según lo que se tarda hasta la estación de partida.
-let paraSalir=null;
-function salida(viv,p,n,hoy){const m=TARDO[S.a]||0,g=JSON.parse(app.salida()||'null');
- $('st').textContent=`¿Cuánto tardás en llegar a ${S.a}?`;pon('sm',op(0,'Elegí para que te avise cuándo salir',m)+[5,10,15,20,25,30,35,40,45,50,60,75,90].map(x=>op(x,dur(x),m)).join(''));
- const t=!m||!hoy?null:S.sel?(p.s-m>n.m?p:null):S.fil=='llega'?(p&&p.s-m>n.m?p:null):viv.find(t=>t.s-m>n.m);
- paraSalir=t&&{sale:Math.floor(Date.now()/6e4)*6e4+(t.s-n.m)*6e4,min:m,a:S.a,fin:S.z,hora:hh(t.s),salir:hh(t.s-m)};
- const ya=g&&t&&g.sale==paraSalir.sale&&g.min==m&&g.a==S.a&&g.fin==paraSalir.fin;
- $('se').textContent=g?`Te aviso a las ${g.salir} para el tren de las ${g.hora} de ${g.a} a ${g.fin}.`:m&&!hoy?'Para que te avise, elegí el día de hoy.':m&&!t?(S.sel||p?'Con ese tiempo ya no llegás a este tren.':'No quedan trenes para avisarte.'):'';$('se').hidden=!$('se').textContent;
- $('sb').hidden=!t||ya;if(t)$('sb').textContent=`${g?'Cambiar el aviso: sonar':'Avisarme'} a las ${paraSalir.salir} para el tren de las ${paraSalir.hora}`;$('sq').hidden=!g}
+const ICO={campana:'<path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 22h4"/>',subi:'<rect x="6" y="3" width="12" height="14" rx="2"/><path d="M6 10h12M9 17l-2 4M15 17l2 4"/>',tel:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',rec:'<path d="M12 6.500v11"/><circle cx="12" cy="4" r="2.500"/><circle cx="12" cy="20" r="2.500"/>'},ico=(k,s=26,dice='')=>`<svg ${dice?`class="marca" role="img" aria-label="${dice}"`:'aria-hidden="true"'} width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICO[k]}</svg>`;
+const movil=matchMedia('(max-width:760px)');movil.addListener(()=>{FIRMA='';ver()});
+const dondeCambia=v=>{const e=v.tramos.slice(1).map((x,i)=>x.sigue?'':v.tramos[i].z).filter(Boolean);return e.length?`Cambiás de tren en ${e.join(', después en ')}.`:'No hay que cambiar de tren.'};
+const leerSalida=()=>{const g=app&&JSON.parse(app.salida()||'null');return g&&g.sale>Date.now()?g:null},leerFijo=()=>{const g=app&&JSON.parse(app.aviso()||'null');return g?{...g,sale:g.sale>Date.now()?g.sale:0}:null};
+// La lista se rehace solo si cambian los trenes; si no, se actualiza cuánto falta, para no cerrar lo que la persona tiene abierto.
+let FIRMA='';
+function lista(L,x,n,hoy,via){const g=leerSalida(),a=leerFijo(),f=fechaTren(n,hoy),cero=f?Date.parse(f+'T00:00:00-03:00'):0,de=(q,t)=>q&&cero&&q.sale==cero+t.s*6e4&&q.a==(S.c?t.tramos[0].a:S.a),cuanto=t=>!hoy?'-':t.s<n.m?'Ya salió':falta(t.s-n.m);
+ const F=L.map(t=>({n:t.n,c:t==x?'sig':hoy&&t.s<n.m?'pas':'',h:`<td><button type="button" aria-expanded="${t==x}" aria-label="Tren de las ${hh(t.s)}">${hh(t.s)}</button>${de(g,t)&&g.fin==S.z?ico('campana',19,'Con aviso para salir'):''}${de(a,t)&&a.z==(S.c?t.tramos[0].z:S.z)?ico('tel',18,'Se ve con el teléfono bloqueado'):''}</td><td>${hh(t.l)}${via(t)&&`<small>${via(t)}</small>`}</td><td>${dur(t.l-t.s)}</td>`})),k=JSON.stringify([F,clave(S)]);
+ if(k!=FIRMA){FIRMA=k;const e=document.activeElement,foco=e&&e.closest('#lista tr[data-n]');guardarPiezas();
+  $('lista').innerHTML=F.map((q,i)=>`<tr data-n="${q.n}" class="${q.c}">${q.h}<td class="fa">${cuanto(L[i])}</td></tr>${q.c=='sig'?'<tr id="acc" class="acc"><td colspan="4"></td></tr>':''}`).join('');
+  if(foco)[...$('lista').querySelectorAll('tr[data-n]')].find(r=>r.dataset.n==foco.dataset.n)?.querySelector('button').focus({preventScroll:true})}
+ else[...$('lista').querySelectorAll('.fa')].forEach((c,i)=>{c.textContent=cuanto(L[i])})}
+// Las opciones y el recorrido son siempre los mismos elementos: se llevan debajo del tren tocado y se vuelven a guardar.
+function guardarPiezas(){$('guarda').append($('pasos'),$('opc'),$('deta'));if($('recorrido').parentNode!=$('cuerpo'))$('cuerpo').prepend($('recorrido'))}
+function ubicar(x){const v=enViaje(),t=x&&$('acc'),en=!!t&&!S.c&&!v&&movil.matches&&(S.rec||!app);
+ if(t&&!t.contains($('opc')))t.firstChild.append($('opc'),$('deta'));
+ if(t&&S.c&&!t.contains($('pasos')))t.firstChild.prepend($('pasos'));
+ if(en){if(!t.contains($('recorrido')))$('deta').append($('recorrido'))}else if($('recorrido').parentNode!=$('cuerpo'))$('cuerpo').prepend($('recorrido'));
+ $('recorrido').hidden=!v&&(!!S.c||movil.matches&&!en);if(t)t.classList.toggle('vacia',!$('opc').innerHTML&&!S.c&&!en)}
+// Lo que se puede hacer con el tren tocado. El aviso para salir suena una sola vez, según lo que se tarda hasta la estación de partida.
+let paraSalir=null,CAMBIA=false;
+function opciones(x,n,hoy,sub){const o=[],m=TARDO[S.a]||0,q=momento(x,n,hoy),caja=(i,h,on)=>o.push(`<div class="ac${on?' on':''}">${ico(i)}${h}</div>`),bot=(id,t,d)=>`<button type="button" class="p" id="${id}">${t}${d?`<small>${d}</small>`:''}</button>`,dice=(t,d)=>`<div class="p"><span><b>${t}</b>${d?`<small>${d}</small>`:''}</span></div>`,menos=(...l)=>`<div class="m">${l.map(([id,t])=>`<button type="button" id="${id}">${t}</button>`).join('')}</div>`;
+ paraSalir=null;
+ if(app&&sub)caja('subi',bot('os','Me subí a este tren','Muestra cuánto falta para llegar'));
+ if(app&&q){const g=leerSalida(),ya=g&&g.sale==q.sale&&g.a==S.a&&g.fin==S.z,da=m&&q.sale-m*6e4>Date.now(),dia=S.man?' de mañana':hoy?'':` del ${fechaLarga(fechaTren(n,hoy))}`,elige=`<label>¿Cuánto tardás en llegar a ${S.a}?<select id="sm">${op(0,'Elegí los minutos',m)+[5,10,15,20,25,30,35,40,45,50,60,75,90].map(k=>op(k,dur(k),m)).join('')}</select></label>`;
+  paraSalir={sale:q.sale,min:m,a:S.a,fin:S.z,hora:hh(x.s),salir:hh(x.s-m)};const tardas=`Tardás ${dur(m)} hasta ${S.a}.`;
+  if(ya)caja('campana',dice(`Te aviso a las ${g.salir}${dia}`,`Tardás ${dur(g.min)} hasta ${S.a}.`)+(CAMBIA?elige:'')+menos(...(CAMBIA?[]:[['oc','Cambiar']]),['oq','Quitar']),true);
+  else if(!m)caja('campana',dice('Avisarme cuándo salir')+elige);
+  else caja('campana',(da?bot('oa',`Avisarme para salir a las ${paraSalir.salir}${dia}`,tardas+(g?` Reemplaza el aviso para el tren de las ${g.hora}.`:'')):dice('Avisarme cuándo salir',tardas+' Ya no te da el tiempo.'))+(CAMBIA?elige:menos(['oc','Cambiar los minutos'])));
+  const y=paraAviso(),a=leerFijo(),igual=a&&y&&clave(a)==clave(y)&&(a.sale||0)==(y.sale||0);
+  if(y)caja('tel',igual?dice('Se ve con el teléfono bloqueado','Cuando salga, muestra el siguiente.')+menos(['ob','Quitar']):bot('om','Mostrar con el teléfono bloqueado',a?`Ahora muestra ${a.a} a ${a.z}${a.sale?`, el tren de las ${reloj(a.sale)}`:', siempre el próximo tren'}.`:S.c?`El primer tren, de ${y.a} a ${y.z}.`:'')+(a?menos(['ob','Quitar la notificación']):''),igual)}
+ if(app&&!S.c&&movil.matches&&!enViaje()){const E=x.r.estaciones,i=E.indexOf(S.a),j=E.indexOf(S.z),k=x.t.filter((h,e)=>h!=null&&e>Math.min(i,j)&&e<Math.max(i,j)).length;caja('rec',bot('or',S.rec?'Ocultar el recorrido':'Ver el recorrido',`${x.r.sinNumero?'':`Tren ${x.n}. `}${k?`${k} ${k==1?'parada intermedia':'paradas intermedias'}.`:'Sin paradas intermedias.'}`))}
+ pon('opc',o.join(''));const h=(id,f)=>{if($(id))$(id).onclick=f};
+ h('os',()=>{S.sel='';subir(x,n)});h('oa',()=>app.avisarSalida(JSON.stringify(paraSalir)));h('oc',()=>{CAMBIA=true;ver();$('sm').focus()});h('oq',()=>{CAMBIA=false;app.cancelarSalida();ver()});h('om',()=>app.activarAviso(JSON.stringify(paraAviso())));h('ob',()=>{app.quitarAviso();ver()});h('or',()=>{S.rec=!S.rec;ver()});
+ if($('sm'))$('sm').onchange=e=>{const k=+e.target.value,g=leerSalida(),ya=g&&g.sale==q.sale&&g.a==S.a&&g.fin==S.z;TARDO[S.a]=k;guardar('tardo',TARDO);CAMBIA=false;
+  // Si este tren ya tenía aviso, pasa a la hora nueva.
+  if(ya)k&&q.sale-k*6e4>Date.now()?app.avisarSalida(JSON.stringify({...paraSalir,min:k,salir:hh(x.s-k)})):app.cancelarSalida();ver()}}
+// El aviso puesto se ve siempre, aunque se esté mirando otro viaje.
+function pendiente(){const g=leerSalida();$('pend').hidden=!g;if(!g)return;const d=new Date(g.sale-108e5).toISOString().slice(0,10),h=ahora().f;
+ pon('pend',`${ico('campana',24)}<span>Te aviso a las ${g.salir}${d==h?'':d==masUno(h)?' de mañana':` del ${fechaLarga(d)}`} para el tren de las ${g.hora} de ${g.a} a ${g.fin}.</span><button type="button" aria-label="Quitar el aviso para salir">Quitar</button>`);$('pend').querySelector('button').onclick=()=>{app.cancelarSalida();ver()}}
 // Solo en la app del teléfono: la web es de consulta. Viaje en curso: {a, z, n, paradas:[{e, t}]}, con las horas programadas en milisegundos. Se cierra solo 10 minutos después de la llegada.
 function enViaje(){if(!app)return null;let v=null;try{v=JSON.parse(app.viaje()||'null')}catch(e){}const f=v?.paradas.find(x=>x.e==v.z);return f&&Date.now()<f.t+6e5?{...v,llega:f.t}:null}
 function ponerViaje(v){app.viaje(v?JSON.stringify(v):'');ver()}
@@ -7167,17 +7221,15 @@ $('ec2').onchange=resumen;
 $('eq').onclick=()=>{FAV=FAV.filter(x=>claveFav(x)!=claveFav(S));guardar('favoritos',FAV);cerrarEditor();favoritos()};$('ex').onclick=()=>{cerrarEditor();favoritos()};
 $('ra').onclick=()=>{verPrev=!verPrev;ver()};$('rz').onclick=()=>{verPost=!verPost;ver()};
 $('vz').onchange=e=>{const{llega,...v}=enViaje()||{};if(v.n)ponerViaje({...v,z:e.target.value})};$('vb').onchange=e=>{app.bajada(e.target.value);ver()};$('vf').onclick=()=>{S.sel='';ponerViaje(null)};
-$('sm').onchange=e=>{TARDO[S.a]=+e.target.value;guardar('tardo',TARDO);ver()};
-$('sb').onclick=()=>{if(paraSalir)app.avisarSalida(JSON.stringify(paraSalir))};$('sq').onclick=()=>{app.cancelarSalida();ver()};
 if(app){window.refrescar=ver;window.recibir=g=>{if(g.a){const v=mismoRamal(aViaje(g));if((S.c||S.vuelta)&&clave(v)==BASE&&!g.filtro){ver();return}S.c='';S.vuelta=null;if(clave(v)!=clave(S))S.sel=S.fil='';tomar(v);if(g.filtro!==undefined){filtrar(g.filtro);RELOJ=g.sale||0}}ver()}}
 // Filtro de un favorito tocado en el reloj, o null si no tiene. Siempre es para hoy.
 // De madrugada, si todavía queda algún tren del día anterior, vale el cronograma de ese día.
 function diaHoy(){const n=ahora();return tipo(n.m<180&&deAnoche(n)?ayer(n.f):n.f)}
-const filtrar=f=>{S.sel='';S.fil=f?f.tipo:'';if(f)S.hora=f.hora;S.d=diaHoy()};
+const filtrar=f=>{S.sel='';S.fil=f?f.tipo:'';if(f)S.hora=f.hora;S.man=false;S.d=diaHoy()};
 const tomar=g=>{g=aViaje(g);S.c='';for(const k of ['r','a','z'])if(g[k])S[k]=g[k];acomodar()};
 const cambio=(i,f)=>$(i).onchange=e=>{f(e.target.value);S.sel='';ver()};
 $('mm').onchange=e=>{MARGEN=+e.target.value;guardar('margen',MARGEN);S.sel='';ver()};
-cambio('linea',v=>{S.c='';S.r=deLinea(v)[0].id;S.a=S.z=''});cambio('dia',v=>S.d=v);
+cambio('linea',v=>{S.c='';S.r=deLinea(v)[0].id;S.a=S.z=''});cambio('dia',v=>{S.man=v=='man';if(!S.man)S.d=v});
 // Buscador de estaciones: sin texto, la lista por ramal; con texto, las que coinciden, primero las que empiezan así.
 const llano=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),nomLinea=l=>LINEAS.find(x=>x.id==l).nombre;
 let campo='desde',altura=0;
@@ -7205,7 +7257,9 @@ cambio('filtro',v=>{S.fil=v;if(v&&!S.hora)S.hora=hh(ahora().m)});cambio('hora',v
 $('cambiar').onclick=()=>{girar();ver()};
 $('previos').onclick=()=>{S.p=!S.p;ver()};$('mas').onclick=()=>{S.v=!S.v;S.p=false;if(S.v&&!S.quedan)S.p=true;ver()};
 addEventListener('claude:export',e=>e.detail.setRows('#lista',filas.map(t=>({Sale:hh(t.s),Llega:hh(t.l),Hasta:S.z,Tren:S.c?t.tramos.map(x=>x.t.n).join(', '):t.n}))));$('f').onsubmit=e=>e.preventDefault();
-$('lista').onclick=e=>{const t=e.target.closest('tr');if(!t)return;S.sel=t.dataset.n;ver();$('prox').scrollIntoView({block:'nearest'})};
+$('lista').onclick=e=>{const t=e.target.closest('tr');if(!t||e.target.closest('.acc')||!t.dataset.n)return;const n=t.dataset.n,y=t.getBoundingClientRect().top;S.sel=S.sel==n?'':n;CAMBIA=false;ver();
+ // El tren tocado queda donde estaba, aunque se haya cerrado otro más arriba.
+ const u=[...$('lista').querySelectorAll('tr[data-n]')].find(r=>r.dataset.n==n);if(u){scrollBy(0,u.getBoundingClientRect().top-y);if(S.sel){const a=(app&&!S.c?$('opc'):S.c?u:$('acc')).getBoundingClientRect(),f=a.bottom-innerHeight;if(f>0)scrollBy(0,Math.min(f+8,u.getBoundingClientRect().top-8))}}};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({...S}));
 function iniciar(prev){
  let nueva=true;
@@ -7218,6 +7272,6 @@ function iniciar(prev){
  try{const c=leer('combi');if(!prev?.r&&c&&c.c&&c.base==clave(viajeActual())&&!RELOJ){BASE=c.base;Object.assign(S,{r:c.r,a:c.a,z:c.z,c:c.c});acomodar()}}catch(e){}
  panel(nueva);ver(); // la primera vez se muestran los selectores abiertos
  const n=ahora();if(!prev?.r&&n.m<180){if(deAnoche(n))S.d=tipo(ayer(n.f));ver()}
- let min=n.m;setInterval(()=>{const k=ahora();if(k.m!=min){if(k.m<min&&S.d==tipo(ayer(k.f))&&!deAnoche(k))S.d=tipo(k.f);min=k.m;ver()}},1000)}
+ let min=n.m;setInterval(()=>{const k=ahora();if(k.m!=min){if(k.m<min&&S.man){S.man=false;S.d=diaHoy()}else if(k.m<min&&S.d==tipo(ayer(k.f))&&!deAnoche(k))S.d=tipo(k.f);min=k.m;ver()}},1000)}
 hot?.ready?hot.ready(iniciar):iniciar();
 }</script></body></html>
