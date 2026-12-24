@@ -7054,7 +7054,9 @@ function grave(t){if(!/interrump|suspend|limitad|cancelad|demora|no (hay|habrá)
 function avisos(it){const d=$('av'),l=$('al');it.sort((a,b)=>!!b.g-!!a.g||(b.c||0)-(a.c||0));d.hidden=!it.length;
  const corto=q=>q.t&&!/^ramal(es)? /i.test(q.t)||!q.x?.length?q.t:junta(q.x[0].map(y=>y[0]).join('')),k=JSON.stringify([it,OTRAS,clave(S)]);if(k==AV)return;AV=k;l.textContent='';if(!it.length)return;
  const g=it.filter(q=>q.g).map(corto).join('|'),no=leer('cerrado');d.open=!!g&&g!=no;d.dataset.t=corto(it[0]);d.dataset.g=g;$('an').textContent=it.length>1?it.length:'';ponerTitulo();
- for(const q of it){const e=document.createElement('div');e.className='it';if(q.t){const h=document.createElement(q.x?.length?'h3':'p');h.textContent=q.t;e.append(h)}if(q.x)texto(e,q.x);l.append(e)}
+ for(const q of it){const e=document.createElement('div');e.className='it';if(q.t){const h=document.createElement(q.x?.length?'h3':'p');h.textContent=q.t;e.append(h)}if(q.x)texto(e,q.x);l.append(e);
+  // Un texto largo no puede volver a empujar la lista hacia abajo.
+  const R=[...e.querySelectorAll('p')].slice(3);if(R.length>1){R.forEach(p=>{p.hidden=true});const b=document.createElement('button');b.type='button';b.textContent='Leer el aviso completo';b.onclick=()=>{R.forEach(p=>{p.hidden=false});b.remove()};e.append(b)}}
  if(OTRAS){const b=document.createElement('button');b.type='button';b.textContent=OTRAS==1?'Ver otra novedad de la línea':`Ver otras ${OTRAS} novedades`;b.onclick=()=>{$('novs').open=true;$('novs').scrollIntoView({block:'start'})};l.append(b)}}
 const ponerTitulo=()=>$('at').textContent=$('av').open?'Avisos de tu viaje':$('av').dataset.t||'';
 $('av').ontoggle=ponerTitulo;$('av').querySelector('summary').onclick=()=>{const g=$('av').dataset.g;if(g)guardar('cerrado',$('av').open?g:'')};
