@@ -6993,7 +6993,8 @@ function acomodar(){if(S.c){if(LINEAS.some(x=>x.id==S.c)&&abiertas(R()).includes
  const l=R().linea,rs=deLinea(l);if(!rs.some(r=>abiertas(r).includes(S.a)))S.a=abiertas(rs[0])[0];
  if(!caminos(S.a,S.z).length){const e=abiertas(rs.find(r=>abiertas(r).includes(S.a)));S.z=S.a==e[e.length-1]?e[0]:e[e.length-1]}
  S.r=caminos(S.a,S.z)[0].id}
-// Novedades del servicio: las publica cada empresa en su página. Las baja Android; la página web no puede leerlas y solo las enlaza.
+// Novedades del servicio: las publica cada empresa en su página. Las baja Android. La página web no puede leer otros sitios: usa la copia que una tarea de GitHub guarda cada media hora (.github/novedades.py, en el repositorio de la web).
+const COPIA='https://raw.githubusercontent.com/martin52/cuando-pasa/novedades/novedades.json';
 const TA='https://www.argentina.gob.ar/modificaciones-en-el-servicio-y-novedades',fuenteNov=l=>({belgranonorte:'bn',urquiza:''})[l]??'ta',pagNov=l=>LINEAS.find(x=>x.id==l).novedades||TA,DIA=864e5;
 let NOV=leer('novedades')||{};const pedidas={};
 const junta=x=>x.replace(/[\s\u00a0]+/g,' ').trim();
@@ -7012,10 +7013,16 @@ function leerBN(h){const d=new DOMParser().parseFromString(h,'text/html'),base='
  let q=a;while(q&&!q.querySelector(W))q=q.parentElement;const w=q&&q.querySelectorAll(W),x=w&&w.length==1?pars(w[0],base):[];
  if(!x.length){if(w&&w.length>1)throw Error('cambió la página');return{v:{belgranonorte:[]},mod:''}}
  let z=i;while(z&&!z.querySelector(W))z=z.parentElement;const m=z?.querySelector(W);return{v:{belgranonorte:[{n:2,t:junta(x[0].map(y=>y[0]).join('')),x:[...x.slice(1),...(m?pars(m,base):[])]}]},mod:''}}
-window.llegaronNovedades=(k,h)=>{const g=NOV[k]||{};try{if(!h)throw Error('conexión');NOV[k]={t:Date.now(),...(k=='ta'?leerTA:leerBN)(h)}}catch(e){console.log('novedades',k,e.message);NOV[k]={...g,falla:Date.now()}}
+// t: cuándo se leyó la página oficial. En la web es la hora de la copia, no la de la visita.
+window.llegaronNovedades=(k,h,t=Date.now(),falla)=>{const g=NOV[k]||{};try{if(!h)throw Error('conexión');NOV[k]={t,...(k=='ta'?leerTA:leerBN)(h),...(falla&&{falla})}}catch(e){console.log('novedades',k,e.message);NOV[k]={...g,falla:Date.now()}}
  pedidas[k]=0;guardar('novedades',NOV);ver()};
 // Cada media hora mientras se mira la app; si falló, a los cinco minutos.
-function pedirNov(ks,ya){if(!app?.novedades||document.hidden)return;for(const k of ks){const g=NOV[k]||{},n=Date.now();if(!k||pedidas[k]&&n-pedidas[k]<6e4||!ya&&(n-(g.t||0)<18e5&&n>=g.t||n-(g.falla||0)<3e5&&n>=g.falla))continue;pedidas[k]=n;app.novedades(k)}}
+let copiada=0;
+async function pedirCopia(ks){const n=Date.now();if(!ks.some(Boolean)||n-copiada<6e5)return;copiada=n;for(const k of['ta','bn'])pedidas[k]=n;
+ let c={};try{const r=await fetch(COPIA,{cache:'no-cache'});if(r.ok)c=await r.json()}catch(e){}
+ for(const k of['ta','bn'])llegaronNovedades(k,c[k]?.h,c[k]?.t,c[k]?.falla);
+ if(!c.ta)copiada=n-3e5} // si falló, se vuelve a probar a los cinco minutos
+function pedirNov(ks,ya){if(document.hidden)return;if(!app)return void pedirCopia(ks);if(!app.novedades)return;for(const k of ks){const g=NOV[k]||{},n=Date.now();if(!k||pedidas[k]&&n-pedidas[k]<6e4||!ya&&(n-(g.t||0)<18e5&&n>=g.t||n-(g.falla||0)<3e5&&n>=g.falla))continue;pedidas[k]=n;app.novedades(k)}}
 // Estaciones de la línea que nombra un texto. Distingue mayúsculas: «Once» no es «once».
 const sinTilde=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[\s\u00a0–-]+/g,' '),NOMBRAN={};
 function nombra(l,texto){const E=NOMBRAN[l]=NOMBRAN[l]||[...new Set(deLinea(l).flatMap(r=>[...r.estaciones,...r.sinServicio]))].flatMap(e=>[[e,sinTilde(e)],...(D.alias?.[e]?[[e,sinTilde(D.alias[e])]]:[])]).sort((a,b)=>b[1].length-a[1].length),o=new Set();let t=' '+sinTilde(texto).replace(/M\. ?C\. ?G\. Belgrano/g,'Marinos del Crucero Gral. Belgrano').replace(/Dr\. Saenz/g,'Dr. Antonio Saenz')+' ';
@@ -7030,8 +7037,8 @@ function toca(x,l,rs){const t=todoTexto(x),m=nombra(l,t),U=rs.filter(r=>r.linea=
 const fechaNov=t=>{const d=new Date(t-108e5).toISOString(),h=ahora().f;return`${d.slice(0,10)==h?'hoy':`el ${+d.slice(8,10)}/${+d.slice(5,7)}`} a las ${d.slice(11,16)}`};
 function novedades(rs,ls){const ks=[...new Set(ls.map(fuenteNov))].filter(Boolean),d=$('nl'),pone=(q,tag,x,c)=>{const e=document.createElement(tag);if(x)e.textContent=x;if(c)e.className=c;q.append(e);return e};d.textContent='';
  const vivas=[];let otras=0;LEIDO=true;
- for(const l of ls){const g=NOV[fuenteNov(l)],it=app&&g?.v?.[l],n=nomL(l);
-  if(!fuenteNov(l)||!app||!it){LEIDO=false;const p=pone(d,'p',!app?`${n}: `:!fuenteNov(l)?`${n}: la app no puede leer las novedades de ${LINEAS.find(x=>x.id==l).operador}. `:pedidas[fuenteNov(l)]?`${n}: consultando. `:`${n}: no se pudieron leer las novedades. `,'g'),a=pone(ponMarca(p,l),'a','Ver la página oficial');a.href=pagNov(l);continue}
+ for(const l of ls){const g=NOV[fuenteNov(l)],it=g?.v?.[l],n=nomL(l);
+  if(!fuenteNov(l)||!it){LEIDO=false;const p=pone(d,'p',!fuenteNov(l)?`${n}: la app no puede leer las novedades de ${LINEAS.find(x=>x.id==l).operador}. `:pedidas[fuenteNov(l)]?`${n}: consultando. `:`${n}: no se pudieron leer las novedades. `,'g'),a=pone(ponMarca(p,l),'a','Ver la página oficial');a.href=pagNov(l);continue}
   const fresca=Date.now()-g.t<DIA,si=it.filter(x=>toca(x,l,rs)),no=it.filter(x=>!si.includes(x));LEIDO=LEIDO&&fresca;
   if(fresca)si.forEach(x=>vivas.push({l,x}));
   const resto=fresca?no:it;otras+=resto.length;
@@ -7039,7 +7046,7 @@ function novedades(rs,ls){const ks=[...new Set(ls.map(fuenteNov))].filter(Boolea
   for(const x of resto){const q=pone(d,'div','','n');if(x.t)pone(q,'h3',x.t);texto(q,x.x)}}
  const nombre=ls.length==1?(ls[0]=='costa'?'del ':'de la ')+nomL(ls[0]).replace(/^L/,'l'):'de tus líneas',s=$('novs').querySelector('summary');LINEA='Novedades '+nombre;s.textContent=`Resto ${nombre} `;if(otras)pone(s,'b',String(otras));
  const G=ks.map(k=>NOV[k]).filter(g=>g?.t),t=G.length?Math.min(...G.map(g=>g.t)):0,mal=ks.some(k=>NOV[k]?.falla>(NOV[k]?.t||0)),mod=ks.includes('ta')&&NOV.ta?.mod?Date.parse(NOV.ta.mod):0;
- $('ne').textContent=!app?'La página web no puede leer las novedades por su cuenta.':!ks.length?'':[ks.some(k=>pedidas[k])?'Consultando.':mal?'No se pudo consultar la última vez.':'',t?`Consultadas ${fechaNov(t)}${Date.now()-t>DIA?'; pueden haber cambiado':''}.`:'',mod?`Trenes Argentinos actualizó su página ${fechaNov(mod)}.`:''].filter(Boolean).join(' ');
+ $('ne').textContent=!ks.length?'':[ks.some(k=>pedidas[k])?'Consultando.':mal?'No se pudo consultar la última vez.':'',t?`Consultadas ${fechaNov(t)}${Date.now()-t>DIA?'; pueden haber cambiado':''}.`:'',mod?`Trenes Argentinos actualizó su página ${fechaNov(mod)}.`:''].filter(Boolean).join(' ');
  $('nb').hidden=!app?.novedades||!ks.length;$('nb').disabled=ks.some(k=>pedidas[k]);$('nb').onclick=()=>{pedirNov(ks,true);ver()};
  return vivas}
 let LEIDO=false,LINEA='',AV='',VIAJE=''; // LEIDO: hay novedades recientes de todas las líneas del viaje
