@@ -1,0 +1,35 @@
+# Lee las novedades oficiales y las deja en la rama «novedades», de donde las toma la web.
+# Un navegador no puede leer esos sitios desde otra página; GitHub sí, y su copia se puede leer desde cualquier lado.
+name: Novedades del servicio
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/novedades.py', '.github/workflows/novedades.yml']
+permissions:
+  contents: write
+concurrency:
+  group: novedades
+jobs:
+  leer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - name: Leer las páginas
+        run: |
+          mkdir "$RUNNER_TEMP/salida"
+          if git fetch -q --depth 1 origin novedades; then git show FETCH_HEAD:novedades.json > "$RUNNER_TEMP/anterior.json"; fi
+          python3 .github/novedades.py "$RUNNER_TEMP/anterior.json" "$RUNNER_TEMP/salida/novedades.json"
+      - name: Guardar en la rama novedades
+        env:
+          CLAVE: ${{ github.token }}
+        run: |
+          # Un solo commit que se reemplaza, para que el repositorio no crezca con cada lectura.
+          cd "$RUNNER_TEMP/salida"
+          git init -q -b novedades
+          git add novedades.json
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm 'Novedades del servicio'
+          git push -q --force "https://x-access-token:$CLAVE@github.com/$GITHUB_REPOSITORY" novedades
