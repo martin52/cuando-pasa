@@ -1,0 +1,19 @@
+name: Prueba de lectura
+on:
+  push:
+    branches: [prueba-novedades]
+permissions:
+  contents: read
+jobs:
+  leer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          for u in https://www.argentina.gob.ar/transporte/trenes-argentinos/modificaciones-en-el-servicio-y-novedades https://ferrovias.com.ar/; do
+            for i in 1 2 3; do
+              curl -sSL -m 40 -o p.html -w "$u %{http_code} %{size_download} %{url_effective}\n" "$u" || true
+              grep -oiE "<title>[^<]*|sin novedades|ferrov.as informa" p.html | sort | uniq -c || true
+              sleep 5
+            done
+          done
