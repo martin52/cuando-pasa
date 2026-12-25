@@ -22,7 +22,9 @@ select{width:100%;padding:0 10px;background:#fff;color:#0a2233;color-scheme:ligh
 button{cursor:pointer}
 #cambiar{background:var(--yel);color:#0a2233;display:grid;place-items:center;padding:0}
 :focus-visible{outline:3px solid var(--yel);outline-offset:2px}main :focus-visible{outline-color:var(--link)}
-input[type=time]{font:inherit;font-size:16px;min-height:48px;width:100%;padding:0 10px;border-radius:4px;border:2px solid transparent;background:#fff;color:#0a2233;color-scheme:light}
+.hora{display:grid}.hora>*{grid-area:1/1;min-width:0}.hora b{align-self:center;padding:0 12px;font-size:16px;font-weight:inherit;color:#0a2233;pointer-events:none}#hora.tapa{color:transparent}#hora.tapa::-webkit-datetime-edit{opacity:0}
+#horab{width:100%;padding:0 10px;background:#fff;color:#0a2233;text-align:left;font-weight:inherit}
+#hora{font:inherit;font-size:16px;min-height:48px;width:100%;padding:0 10px;border-radius:4px;border:2px solid transparent;background:#fff;color:#0a2233;color-scheme:light}
 [hidden]{display:none!important}
 #barra{display:none}#listo{display:none}
 #fav{display:flex;flex-wrap:wrap;margin-bottom:10px}#fav button,#ef button{margin:0 8px 8px 0}
@@ -87,8 +89,8 @@ tr.sig td button:focus-visible{outline-color:#0a2233}
 #panel{padding:4px 0 12px}#panel.cerrado{display:none}#listo{display:block;width:100%;margin-top:12px;background:var(--yel);color:#0a2233;font-weight:600}@media(prefers-reduced-motion:reduce){#abrir svg{transition:none}}
 form{gap:8px 10px}
 form{grid-template-columns:repeat(6,minmax(0,1fr))}
-form{grid-template-areas:"r r r y y y" "p p p p p p" "d d d d d d" "h h h h h h"}
-form.con{grid-template-areas:"r r r y y y" "p p p p p p" "d d d d d d" "h h h t t t"}
+form{grid-template-areas:"r r r r r r" "p p p p p p" "d d d d d d" "y y y y y y" "h h h h h h"}
+form.con{grid-template-areas:"r r r r r r" "p p p p p p" "d d d d d d" "y y y y y y" "h h h t t t"}
 #cambiar{display:none}label,.campo{gap:1px;font-size:15px}select{padding:0 6px}
 main{grid-template-columns:minmax(0,1fr);gap:28px;padding-top:14px;padding-bottom:32px}#recorrido{order:2}td,th{padding-left:5px;padding-right:5px}}
 </style><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icono-192.png"><meta name="theme-color" content="#005a9c"><meta name="apple-mobile-web-app-title" content="Cuándo pasa"><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js")</script></head><body>
@@ -100,7 +102,7 @@ main{grid-template-columns:minmax(0,1fr);gap:28px;padding-top:14px;padding-botto
 <div id="ld" class="campo"><span id="nd">Estación de destino</span><button type="button" id="hasta" class="elegir" aria-haspopup="dialog" aria-labelledby="nd hasta"></button></div>
 <label id="ly">Día<select id="dia"></select></label>
 <label id="lh">Horario<select id="filtro"></select></label>
-<label id="lt"><span id="tt">Hora</span><input type="time" id="hora"></label></form><button type="button" id="listo">Ver los trenes</button></div>
+<label id="lt"><span id="tt">Hora</span><span class="hora"><input type="time" id="hora"><b id="horat" aria-hidden="true" hidden></b><button type="button" id="horab" aria-labelledby="tt horab" hidden></button></span></label></form><button type="button" id="listo">Ver los trenes</button></div>
 <div id="fav" role="group" aria-label="Favoritos"></div>
 <form id="ef" hidden><label>Nombre del favorito<input id="en" maxlength="24" autocomplete="off" required></label><label class="chk" id="eh"><input type="checkbox" id="ec2"> <span id="et"></span></label><p id="es"></p><button id="eg">Guardar</button><button type="button" id="eq">Quitar</button><button type="button" id="ex">Cancelar</button></form></div></header>
 <main class="w" id="cuerpo"><section id="recorrido"><h2 id="tr">Recorrido</h2><p id="sr"></p><button type="button" id="ra"></button><ol class="plano" id="plano"></ol><button type="button" id="rz"></button></section>
@@ -7080,7 +7082,7 @@ function ver(){acomodar();const r=R();{const k=[S.r,S.a,S.z,S.c].join('|'),n=aho
  $('f').className=S.fil?'con':'';$('lt').hidden=!S.fil;
  pon('linea',LINEAS.map(x=>op(x.id,x.nombre,r.linea)).join(''));$('desde').textContent=S.a;$('hasta').textContent=S.z;
  pon('filtro',op('','Todos los trenes',S.fil)+op('sale','Salir a partir de',S.fil)+op('llega','Llegar antes de',S.fil));
- if($('hora').value!=S.hora&&document.activeElement!=$('hora'))$('hora').value=S.hora;$('tt').textContent=S.fil=='llega'?'Hora de llegada':'Hora de salida';
+ if($('hora').value!=S.hora&&document.activeElement!=$('hora'))$('hora').value=S.hora;$('horat').textContent=$('horab').textContent=S.hora||'';$('tt').textContent=S.fil=='llega'?'Hora de llegada':'Hora de salida';
  if(!S.c){BASE=clave(viajeActual());try{localStorage.sarmiento=JSON.stringify(viajeActual())}catch(x){}
   app?.estado(JSON.stringify(viajeActual()))}
  {const g=S.c?{...viajeActual(),base:BASE}:S.vuelta?{...S.vuelta.v,modo:'viaje',base:BASE}:null,t=JSON.stringify(g);if(t!==guardada){guardada=t;guardar('combi',g)}}
@@ -7266,7 +7268,13 @@ $('buscador').onclose=()=>{document.documentElement.style.overflow='';$(campo).f
 $('bx').onclick=()=>$('buscador').close();$('buscador').onclick=e=>{if(e.target==$('buscador'))$('buscador').close()};
 // El botón Atrás del teléfono cierra el buscador en vez de salir.
 window.atras=()=>{if(!$('buscador').open){if(!S.vuelta)return false;volver();return true}$('buscador').close();return true};
-cambio('filtro',v=>{S.fil=v;if(v&&!S.hora)S.hora=hh(ahora().m)});cambio('hora',v=>S.hora=v);
+cambio('filtro',v=>{S.fil=v;if(v&&!S.hora)S.hora=hh(ahora().m)});cambio('hora',v=>{const m=/^(\d{1,2})(?:\D?(\d\d))?$/.exec(v.trim());if(m&&m[1]<24&&(m[2]||0)<60)S.hora=m[1].padStart(2,'0')+':'+(m[2]||'00');$('hora').value=S.hora});
+// La hora se ve siempre en 24 horas; el campo del navegador usa a. m. y p. m. según el idioma del equipo.
+// Android abre su propio reloj; en otros celulares se tapa el texto del campo, y con mouse se escribe.
+if(app?.elegirHora){$('hora').hidden=true;$('horab').hidden=false;$('horab').onclick=()=>app.elegirHora(S.hora);window.llegoHora=h=>{S.hora=h;S.sel='';ver()}}
+else if(matchMedia('(pointer:coarse)').matches){$('hora').className='tapa';$('horat').hidden=false}
+else{$('hora').type='text';$('hora').maxLength=5;$('hora').inputMode='numeric'}
+
 $('cambiar').onclick=()=>{girar();ver()};
 $('previos').onclick=()=>{S.p=!S.p;ver()};$('mas').onclick=()=>{S.v=!S.v;S.p=false;if(S.v&&!S.quedan)S.p=true;ver()};
 addEventListener('claude:export',e=>e.detail.setRows('#lista',filas.map(t=>({Sale:hh(t.s),Llega:hh(t.l),Hasta:S.z,Tren:S.c?t.tramos.map(x=>x.t.n).join(', '):t.n}))));$('f').onsubmit=e=>e.preventDefault();
