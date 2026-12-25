@@ -3,7 +3,8 @@
 name: Novedades del servicio
 on:
   schedule:
-    - cron: '7,37 * * * *'
+    # GitHub saltea muchas tareas programadas: se le dan más turnos y se descartan los que llegan muy seguidos.
+    - cron: '3-59/10 * * * *'
   workflow_dispatch:
   push:
     branches: [main]
@@ -19,11 +20,18 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - name: Leer las páginas
+        id: leer
         run: |
           mkdir "$RUNNER_TEMP/salida"
-          if git fetch -q --depth 1 origin novedades; then git show FETCH_HEAD:novedades.json > "$RUNNER_TEMP/anterior.json"; fi
+          if git fetch -q --depth 1 origin novedades; then
+            git show FETCH_HEAD:novedades.json > "$RUNNER_TEMP/anterior.json"
+            edad=$(( $(date +%s) - $(git log -1 --format=%ct FETCH_HEAD) ))
+            if [ "$GITHUB_EVENT_NAME" = schedule ] && [ "$edad" -lt 1500 ]; then echo "La copia tiene $edad segundos: no hace falta otra."; exit 0; fi
+          fi
           python3 .github/novedades.py "$RUNNER_TEMP/anterior.json" "$RUNNER_TEMP/salida/novedades.json"
+          echo listo=si >> "$GITHUB_OUTPUT"
       - name: Guardar en la rama novedades
+        if: steps.leer.outputs.listo == 'si'
         env:
           CLAVE: ${{ github.token }}
         run: |
