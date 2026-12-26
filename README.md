@@ -1,4 +1,4 @@
-# Cuándo pasa
+# Cuándo Pasa
 
 Página para consultar los horarios y las tarifas de los trenes Sarmiento, Mitre, San Martín, Roca, Belgrano Norte, Belgrano Sur, Tren de la Costa y Urquiza (Buenos Aires) por estación de partida y de destino, también con combinaciones entre líneas. Se puede instalar en el celular y funciona sin conexión.
 
